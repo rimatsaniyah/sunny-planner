@@ -2,7 +2,7 @@
 * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 html { font-size: 10px !important; }
 body, .desk { background: none !important; padding: 0 !important; }
-.toolbar, .bottombar, #toast, .skip, .controls, .quickbar, .tabs-top .tab, .tabs-side, .tabs-month, .ghosty, .btn, .rings, dialog { display: none !important; }
+.toolbar, .bottombar, #fab, #toast, .skip, .controls, .quickbar, .tabs-top .tab, .tabs-side, .tabs-month, .ghosty, .btn, .rings, dialog { display: none !important; }
 .controls:has(.week-of, .grand) { display: flex !important; }
 .controls:has(.week-of, .grand) :is(.segments, .icon-btn) { display: none !important; }
 .book { display: block !important; max-width: none !important; padding: 0 !important; }

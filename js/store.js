@@ -37,9 +37,9 @@
     movie: obj({ title: str(), date: str(), rating: int(0, 0, 5), notes: str(), img: img() }),
     cast: obj({ label: str(), name: str(), img: img() }),
     track: obj({ title: str(), artist: str(), link: str(), img: img() }),
-    note: obj({ title: str(), body: str(), paper: one('grid', 'lined', 'dots', 'blank') }),
-    cornell: obj({ topic: str(), ideas: str(), notes: str(), summary: str() }),
-    blank: obj({ body: str(), paper: one('blank', 'lined', 'grid', 'dots') })
+    note: obj({ title: str(), body: str(), paper: one('grid', 'lined', 'dots', 'blank'), at: str() }),
+    cornell: obj({ topic: str(), ideas: str(), notes: str(), summary: str(), at: str() }),
+    blank: obj({ body: str(), paper: one('blank', 'lined', 'grid', 'dots'), at: str() })
   };
   const CAST = ['Top Dudes !', 'Queen Bees !', 'Power Squads', 'Wingmen / Wingwomen', 'Hero Vibes', 'Villain Squad', 'Laugh Masters', 'Emo Feels', 'Family Dynamics'];
 

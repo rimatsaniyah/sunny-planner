@@ -62,6 +62,7 @@
     people: '<circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M15.500 5.300a3.500 3.500 0 0 1 0 6.400M18 14.700c2 .8 3.200 2.600 3.500 5.300"/>',
     music: '<circle cx="6.500" cy="17.500" r="3"/><circle cx="17" cy="15.500" r="3"/><path d="M9.500 17.500V6L20 4v11.500"/>',
     cornell: '<rect x="4" y="3.500" width="16" height="17" rx="1.500"/><path d="M4 7.500h16M9.500 7.500v8.500M4 16h16"/>',
+    stack: '<path d="M7 7.500h13V21H7zM4 17.500V4h12.500M10 11.500h7M10 14.500h7M10 17.500h4"/>',
     page: '<path d="M6 3h8.500L19 7.500V21H6zM14 3v5h5"/>',
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500c0-3.600 5.400-3.400 5.400-.2 0 2-2.700 2.200-2.700 4.400M12 16.700v.3"/>',
     user: '<circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>',
@@ -284,7 +285,7 @@
     const box = document.getElementById('toast');
     clearTimeout(toastTimer);
     box.replaceChildren(h('span', null, msg),
-      action ? h('button', { type: 'button', onclick: () => { S.hideToast(); action.run(); } }, action.label) : null,
+      action ? h('button', { type: 'button', onclick: () => { S.hideToast(); action.run(); } }, action.label) : '',
       sticky ? S.iconBtn('x', 'Dismiss', () => S.hideToast()) : '');
     box.hidden = false;
     if (!sticky) toastTimer = setTimeout(S.hideToast, action ? 8000 : 3500);

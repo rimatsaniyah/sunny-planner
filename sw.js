@@ -1,5 +1,5 @@
 /* Offline copy of the app shell. Network first, so a new deploy shows up on the next online visit. */
-const CACHE = 'sunny-planner-2027-v3';
+const CACHE = 'sunny-planner-2027-v4';
 const art = ['bookshelf', 'cover-landscape', 'cover-portrait', 'daisies-left', 'daisies-right', 'daisy-big', 'daisy-cluster', 'daisy-leaf', 'paper-green', 'stem-double', 'stem-single', 'taped-card', 'torn-dark-bottom', 'torn-dark-top', 'torn-menu-bottom', 'torn-top', 'torn-wide'];
 const fonts = ['caveat-latin-600', 'kaushan-script-latin-400', 'montserrat-latin-500', 'montserrat-latin-600', 'montserrat-latin-700', 'poppins-latin-400', 'poppins-latin-500', 'poppins-latin-700', 'space-mono-latin-400'];
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/base.css', 'css/notebook.css', 'css/pages.css', 'css/print.css',
