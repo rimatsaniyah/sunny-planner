@@ -268,7 +268,7 @@
       S.btn('New page', () => { list.push(S.make(type)); S.save(); show(list.length - 1); }, { icon: 'plus' }), list.length > 1 ? S.btn('Delete page', () => S.undoable('Page deleted.', () => S.removeFrom(S.state[key], list[at])), { class: 'quiet' }) : null, view && view(list[at]));
     return [list[at], bar];
   }
-  const paperPick = (n) => S.segments([['lined', 'Lined'], ['grid', 'Grid'], ['blank', 'Blank']], n.paper, (p) => { n.paper = p; S.save(); S.render(true); }, 'Paper');
+  const paperPick = (n) => S.segments([['lined', 'Lined'], ['grid', 'Grid'], ['dots', 'Dots'], ['blank', 'Blank']], n.paper, (p) => { n.paper = p; S.save(); S.render(true); }, 'Paper');
   P.notes = {
     name: 'Notes', keys: ['notes'], tone: '#c8931d', sticker: true, title: 'Notes!',
     render() {

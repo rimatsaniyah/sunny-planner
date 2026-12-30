@@ -12,14 +12,14 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies, no account, no s
 - **Landscape Edition**: colored frames, module tabs on the left, `JAN`-`DEC` tabs on the right, wide multi-column spreads.
 - **Auto**: picks Landscape on screens 1024px and wider, Portrait below that.
 - Both editions show the same data, so you can switch at any time from the toolbar.
-- On phones, each edition becomes a single column with a bottom bar: scrollable month tabs and a drawer with every page.
+- On phones, each edition becomes a single column with a bottom bar: scrollable month tabs and a list of every page, grouped and with icons. The edition switcher moves into the **View** button.
 - Text size from 90% to 115%.
 
 ### Pages
 
 | Page | What it does |
 | --- | --- |
-| Cover, Main Menu | Taped menu cards linking to every page |
+| Cover, Main Menu | Cover with your name and photo; taped menu cards linking to every page |
 | Favorites (star tab) | Pages you starred from the toolbar |
 | Year Calendar | All of 2027; click a date to open its events and notes |
 | Monthly Calendar | Events on each day, plus Notes, To Do, Goals and Overview for the month |
@@ -38,14 +38,18 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies, no account, no s
 | Movie Tracker | Poster, stars, date watched, notes |
 | Favorite Cast | Photo cards with editable category labels |
 | Playlist! | Covers, titles, artists and links; YouTube and Spotify links play in the card, other links open in a new tab |
-| Notes!, Cornell Notes, Blank Page | Multiple pages each; Notes and Blank Page switch between lined, grid and blank paper |
+| Notes!, Cornell Notes, Blank Page | Multiple pages each; Notes and Blank Page switch between lined, grid, dots and blank paper |
 
 ### Utilities
 
-- Autosave, with the save state shown in the toolbar
+- Guided tour of the real buttons, in Indonesian or English. It is offered once and can be replayed from the cover, the page list or Settings
+- Every toolbar button and quick tab shows its name under the icon
+- Autosave, with the save state shown in the toolbar (on phones, only when a save fails)
 - JSON backup and restore
 - Reset one page or the whole planner, with confirmation and Undo
-- Print or save the current page as PDF (A4, in the orientation of the chosen edition)
+- Profile with a name, photo and short text, shown in the toolbar and on the cover. It is stored in the browser like everything else; there is no online account
+- Cover button at the top left of every page
+- Pages stay printable from the browser's own print command
 - Number formats: plain `1,234.50`, dollar `$1,234.50`, or rupiah `Rp 1.234,50`
 - Works offline after the first visit when served over HTTPS or `localhost`
 
@@ -89,7 +93,7 @@ Everything stays in one `localStorage` entry, `sunny-planner-2027`, in the brows
 {
   "schemaVersion": 1,
   "savedAt": "2027-01-01T08:00:00.000Z",
-  "settings": { "edition": "auto", "scale": 100, "currency": "plain" },
+  "settings": { "edition": "auto", "scale": 100, "currency": "plain", "lang": "", "toured": false },
   "days": { "2027-01-01": { "events": [], "note": "" } }
   // ...one key per module
 }
@@ -119,6 +123,7 @@ js/
   store.js               schema, saving, migrations, backup
   pages-planning.js      menu, calendars, to-do, daily, weekly, shopping, finances, overview
   pages-journal.js       trackers, challenge, gratitude, books, movies, cast, playlist, notes
+  tour.js                guided tour, text in both languages
   app.js                 routing, tabs, toolbar, settings
 assets/
   art/                   artwork slots (see assets/README.md)

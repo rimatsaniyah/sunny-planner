@@ -21,7 +21,8 @@
     name: 'Cover', keys: [], bare: true,
     render: () => h('section', { class: 'cover' },
       h('div', { class: 'cover-center' }, h('span', { class: 'cover-rule' }), h('h1', null, 'Planner of 2027'),
-        S.btn('Open planner', () => go('menu'), { class: 'cover-open' })),
+        h('button', { type: 'button', class: 'cover-owner', onclick: () => S.openProfile() }, S.state.profile.img ? S.avatar() : null, h('span', null, S.state.profile.name.trim() || 'Add your name')),
+        h('div', { class: 'button-row cover-buttons' }, S.btn('Open planner', () => go('menu'), { class: 'cover-open' }), S.btn(S.lang() === 'id' ? 'Cara pakai' : 'How to use', () => S.startTour(), { class: 'cover-open', icon: 'help' }))),
       S.footer())
   };
 

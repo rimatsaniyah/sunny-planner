@@ -37,14 +37,15 @@
     movie: obj({ title: str(), date: str(), rating: int(0, 0, 5), notes: str(), img: img() }),
     cast: obj({ label: str(), name: str(), img: img() }),
     track: obj({ title: str(), artist: str(), link: str(), img: img() }),
-    note: obj({ title: str(), body: str(), paper: one('grid', 'lined', 'blank') }),
+    note: obj({ title: str(), body: str(), paper: one('grid', 'lined', 'dots', 'blank') }),
     cornell: obj({ topic: str(), ideas: str(), notes: str(), summary: str() }),
-    blank: obj({ body: str(), paper: one('blank', 'lined', 'grid') })
+    blank: obj({ body: str(), paper: one('blank', 'lined', 'grid', 'dots') })
   };
   const CAST = ['Top Dudes !', 'Queen Bees !', 'Power Squads', 'Wingmen / Wingwomen', 'Hero Vibes', 'Villain Squad', 'Laugh Masters', 'Emo Feels', 'Family Dynamics'];
 
   const SCHEMA = obj({
-    settings: obj({ edition: one('auto', 'portrait', 'landscape'), scale: int(100, 90, 115), currency: one('plain', 'USD', 'IDR') }),
+    settings: obj({ edition: one('auto', 'portrait', 'landscape'), scale: int(100, 90, 115), currency: one('plain', 'USD', 'IDR'), lang: one('', 'id', 'en'), toured: bool() }),
+    profile: obj({ name: str('', 60), about: str('', 200), img: img() }),
     favorites: list(str('', 40), () => ['challenge']),
     days: map(obj({ events: list(T.event), note: str() }), DATE),
     months: map(obj({ notes: str(), overview: str(), todo: fixed(row, 8), goals: fixed(row, 8) }), MONTH),
@@ -202,7 +203,7 @@
     return m[key];
   };
   S.resetModule = (keys) => { for (const k of keys) S.state[k] = conform(SCHEMA.f[k]); };
-  S.resetAll = () => { const settings = S.state.settings; S.state = conform(SCHEMA); S.state.settings = settings; };
+  S.resetAll = () => { const { settings, profile } = S.state; Object.assign((S.state = conform(SCHEMA)), { settings, profile }); };
 
   /* ---------- backup ---------- */
   S.exportJson = function () {

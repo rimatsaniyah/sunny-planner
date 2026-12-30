@@ -427,6 +427,8 @@ th { font-weight: 600; }
 .writing { --rule: 1.75rem; line-height: 1.75rem; padding: 0 1rem; }
 .writing:focus { background: none; }
 .paper-lined .writing { background-image: repeating-linear-gradient(transparent 0 calc(1.75rem - 1.3px), #a89b7a calc(1.75rem - 1.3px) 1.75rem); }
+/* Dots sit between the lines of writing, not behind the letters. */
+.paper-dots .writing { background-image: radial-gradient(circle, #a3946f 1.5px, transparent 1.9px); background-size: 1.75rem 1.75rem; background-position: .875rem .875rem; background-attachment: local; }
 .paper-grid, .paper-lined .writing { background-attachment: local; }
 .note-title { font: 600 1.5rem/1.75rem Caveat, cursive; padding: 0 1rem !important; height: 3.5rem; border-bottom: 1.6px solid var(--ink) !important; }
 .blank-page { background-color: var(--paper); border-radius: .6rem; }
