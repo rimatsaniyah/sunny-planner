@@ -43,7 +43,8 @@
     note: '<path d="M18 11V4.500a1.500 1.500 0 0 0-1.500-1.500h-11A1.500 1.500 0 0 0 4 4.500v15A1.500 1.500 0 0 0 5.500 21h11a1.500 1.500 0 0 0 1.500-1.500V18M7.500 7.500h7M7.500 11h5M7.500 14.500h3.500M21 8.500l-7 7-.8 2.800 2.800-.8 7-7z"/>',
     check: '<path d="M20 11.500V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10.500M8 11.500l3.500 3.500L21 5"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.800v3M12 18.200v3M2.800 12h3M18.200 12h3M5.500 5.500l2.100 2.100M16.400 16.400l2.100 2.100M5.500 18.500l2.100-2.100M16.400 7.600l2.100-2.100"/>',
-    print: '<path d="M7 8V3h10v5M7 17H4.500A1.500 1.500 0 0 1 3 15.500v-6A1.500 1.500 0 0 1 4.500 8h15A1.500 1.500 0 0 1 21 9.500v6a1.500 1.500 0 0 1-1.500 1.500H17M7 14h10v7H7z"/>',
+    cover: '<path d="M6.500 3H18a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 18 21H6.500A2 2 0 0 1 4.500 19V5a2 2 0 0 1 2-2zM8 3v18"/><circle cx="13.700" cy="10.500" r="1.200"/><circle cx="13.700" cy="7.900" r="1.300"/><circle cx="16.200" cy="9.700" r="1.300"/><circle cx="15.200" cy="12.600" r="1.300"/><circle cx="12.200" cy="12.600" r="1.300"/><circle cx="11.200" cy="9.700" r="1.300"/>',
+    user: '<circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     x: '<path d="m6 6 12 12M18 6 6 18"/>',
@@ -188,7 +189,7 @@
   S.area = function (obj, key, opts) {
     const o = opts || {};
     const el = h('textarea', {
-      class: 'area ' + (o.class || ''), rows: o.rows || 3, style: { '--rows': o.rows || 3 }, 'aria-label': o.label, placeholder: o.placeholder, value: obj[key], maxlength: 50000,
+      class: 'area ' + (o.class || ''), rows: o.rows || 3, style: { '--rows': o.rows || 3 }, 'aria-label': o.label, placeholder: o.placeholder, value: obj[key], maxlength: o.maxlength || 50000,
       oninput: () => { obj[key] = el.value; grow(el); changed(o); }
     });
     return el;
@@ -196,7 +197,7 @@
   S.input = function (obj, key, opts) {
     const o = opts || {};
     const el = h('input', {
-      class: o.class, type: o.type || 'text', min: o.min, max: o.max, 'aria-label': o.label, placeholder: o.placeholder, value: obj[key], maxlength: o.type ? null : 300,
+      class: o.class, type: o.type || 'text', min: o.min, max: o.max, 'aria-label': o.label, placeholder: o.placeholder, value: obj[key], maxlength: o.type ? null : o.maxlength || 300,
       oninput: () => { obj[key] = el.value; changed(o); }
     });
     return el;
@@ -310,7 +311,7 @@
   S.safeUrl = function (u) {
     try { const x = new URL(u, 'https://x.invalid/'); return x.protocol === 'https:' || x.protocol === 'http:' ? u : ''; } catch (e) { return ''; }
   };
-  const safeImage = (u) => (/^data:image\/(png|jpeg|webp|gif);base64,/.test(u) ? u : S.safeUrl(u));
+  const safeImage = S.safeImage = (u) => (/^data:image\/(png|jpeg|webp|gif);base64,/.test(u) ? u : S.safeUrl(u));
   S.imageSlot = function (obj, opts) {
     const o = opts || {};
     const btn = h('button', { type: 'button', class: 'image-slot ' + (o.class || ''), onclick: open });

@@ -106,10 +106,33 @@
       if (on) S.removeFrom(faves, id); else faves.push(id);
       S.save(); drawToolbar(); S.toast(on ? 'Removed from favorites.' : 'Added to favorites.');
     }, 'fave', !canStar);
+    const who = S.state.profile.name.trim();
+    const profile = h('button', { type: 'button', class: 'icon-btn me', 'aria-label': who ? `Profile: ${who}` : 'Profile', title: who || 'Profile', onclick: S.openProfile }, S.avatar());
+    if (id === 'cover') $('to-cover').setAttribute('aria-current', 'page'); else $('to-cover').removeAttribute('aria-current');
     star.setAttribute('aria-pressed', String(on && canStar));
-    bar.replaceChildren(S.segments(EDITIONS, s.edition, setEdition, 'Edition'), scaler(), star, S.iconBtn('print', 'Print or save as PDF', () => window.print(), 'print'), S.iconBtn('gear', 'Settings and backup', openSettings));
+    bar.replaceChildren(S.segments(EDITIONS, s.edition, setEdition, 'Edition'), scaler(), star, profile, S.iconBtn('gear', 'Settings and backup', openSettings));
     if (at >= 0) { const b = bar.querySelectorAll('button')[at]; if (b) b.focus({ preventScroll: true }); }
   }
+  /* ---------- profile: kept in this browser with the rest of the planner, there is no sign-in ---------- */
+  S.avatar = function () {
+    const me = S.state.profile, src = S.safeImage(me.img), first = [...me.name.trim()][0];
+    const plain = () => (first ? h('span', { class: 'initial' }, first.toUpperCase()) : S.icon('user'));
+    const img = src ? h('img', { src, alt: '' }) : null;
+    if (img) img.addEventListener('error', () => img.replaceWith(plain()));
+    return h('span', { class: 'avatar', 'aria-hidden': 'true' }, img || plain());
+  };
+  S.openProfile = function () {
+    const me = S.state.profile;
+    const dlg = S.dialog('My profile', [
+      h('div', { class: 'profile-form' }, S.imageSlot(me, { label: 'Profile photo', on: drawToolbar }),
+        h('div', null, h('label', { class: 'field' }, 'Name', S.input(me, 'name', { on: drawToolbar, placeholder: 'Your name', maxlength: 60 })),
+          h('label', { class: 'field' }, 'About me', S.area(me, 'about', { rows: 3, class: 'boxed', placeholder: 'A motto, a goal, anything' , maxlength: 200 })))),
+      h('p', { class: 'hint' }, 'Your profile stays in this browser and is included in your backups. It is not an online account.')
+    ], {
+      class: 'small', onclose: () => S.render(true),
+      actions: [me.name || me.about || me.img ? S.btn('Clear profile', () => { dlg.close(); S.undoable('Profile cleared.', () => S.resetModule(['profile'])); }, { class: 'quiet' }) : null, S.btn('Done', () => dlg.close())]
+    });
+  };
   function openSettings() {
     const page = P[current.id];
     const file = h('input', { type: 'file', accept: 'application/json,.json', class: 'sr-only', id: 'import-file', onchange: () => { const f = file.files[0]; dlg.close(); if (f) S.importJson(f); } });
@@ -129,7 +152,7 @@
       h('section', null, h('h3', null, 'Text size'), scaler()),
       h('section', null, h('h3', null, 'Numbers and currency'), S.select([['plain', 'Plain: 1,234.50'], ['USD', 'Dollar: $1,234.50'], ['IDR', 'Indonesian rupiah: Rp 1.234,50']], S.state.settings.currency, (v) => { S.state.settings.currency = v; S.save(); S.render(true); }, 'Numbers and currency')),
       h('section', null, h('h3', null, 'Backup'), h('p', { class: 'hint' }, `Your planner lives only in this browser (about ${Math.max(1, Math.round(used / 1024)).toLocaleString('en-US')} KB used). Export a backup now and then, and use it to move to another device.`),
-        h('div', { class: 'button-row' }, S.btn('Export backup', S.exportJson), h('label', { class: 'btn quiet', for: 'import-file' }, 'Restore backup'), file, S.btn('Print or save as PDF', () => { dlg.close(); setTimeout(() => window.print(), 80); }, { class: 'quiet' }))),
+        h('div', { class: 'button-row' }, S.btn('Export backup', S.exportJson), h('label', { class: 'btn quiet', for: 'import-file' }, 'Restore backup'), file)),
       h('section', null, h('h3', null, 'Start over'), h('div', { class: 'button-row' }, page.keys.length ? S.btn(`Reset ${page.name}`, resetPage, { class: 'quiet' }) : null, S.btn('Reset everything', resetAll, { class: 'danger' })))
     ], { class: 'settings' });
   }
@@ -139,6 +162,7 @@
   S.applySettings();
   $('open-drawer').addEventListener('click', openDrawer);
   $('open-drawer').prepend(S.icon('menu'));
+  $('to-cover').append(S.icon('cover'));
   $('bottom-home').prepend(S.icon('home'));
   window.addEventListener('hashchange', navigate);
   let resize;

@@ -19,7 +19,7 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies, no account, no s
 
 | Page | What it does |
 | --- | --- |
-| Cover, Main Menu | Taped menu cards linking to every page |
+| Cover, Main Menu | Cover with your name and photo; taped menu cards linking to every page |
 | Favorites (star tab) | Pages you starred from the toolbar |
 | Year Calendar | All of 2027; click a date to open its events and notes |
 | Monthly Calendar | Events on each day, plus Notes, To Do, Goals and Overview for the month |
@@ -38,14 +38,16 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies, no account, no s
 | Movie Tracker | Poster, stars, date watched, notes |
 | Favorite Cast | Photo cards with editable category labels |
 | Playlist! | Covers, titles, artists and links; YouTube and Spotify links play in the card, other links open in a new tab |
-| Notes!, Cornell Notes, Blank Page | Multiple pages each; Notes and Blank Page switch between lined, grid and blank paper |
+| Notes!, Cornell Notes, Blank Page | Multiple pages each; Notes and Blank Page switch between lined, grid, dots and blank paper |
 
 ### Utilities
 
-- Autosave, with the save state shown in the toolbar
+- Autosave, with the save state shown in the toolbar (on phones, only when a save fails)
 - JSON backup and restore
 - Reset one page or the whole planner, with confirmation and Undo
-- Print or save the current page as PDF (A4, in the orientation of the chosen edition)
+- Profile with a name, photo and short text, shown in the toolbar and on the cover. It is stored in the browser like everything else; there is no online account
+- Cover button at the top left of every page
+- Pages stay printable from the browser's own print command
 - Number formats: plain `1,234.50`, dollar `$1,234.50`, or rupiah `Rp 1.234,50`
 - Works offline after the first visit when served over HTTPS or `localhost`
 
