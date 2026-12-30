@@ -59,18 +59,20 @@
     const moved = next.id !== current.id || next.param !== current.param;
     current = next;
     S.render();
+    if (next.id !== 'cover') S.offerTour();
     if (moved) { window.scrollTo(0, 0); $('page').focus({ preventScroll: true }); }
   }
 
   /* ---------- tabs ---------- */
   const tab = (href, active, kids, cls, tone, label) => h('a', { href: '#/' + href, class: `tab ${cls || ''}${active ? ' active' : ''}`, 'aria-current': active ? 'page' : null, 'aria-label': label, title: label, style: tone ? { '--tone': tone } : null }, kids);
+  const tabIcon = (icon, text) => [S.icon(icon), h('small', null, text)];
   function drawTabs(id, param) {
     const land = S.layout.edition === 'landscape';
-    const home = tab('menu', id === 'menu', S.icon('home'), 'home', land ? '#ab948c' : '#ffb0b5', 'Main Menu');
-    const year = tab('year', id === 'year', '2027', 'year', land ? '#4e665c' : null, 'Year Calendar 2027');
-    const star = tab('favorites', id === 'favorites', S.icon('star'), 'star', land ? '#edc366' : '#ffcd57', 'Favorites');
-    const note = tab('notes', id === 'notes', S.icon('note'), 'note', land ? '#c8931d' : '#d2bc88', 'Notes');
-    const todo = tab('todo', id === 'todo', S.icon('check'), 'todo', land ? '#a25805' : '#fbe0c8', 'To-Do List');
+    const home = tab('menu', id === 'menu', tabIcon('home', 'Menu'), 'home', land ? '#ab948c' : '#ffb0b5', 'Main Menu');
+    const year = tab('year', id === 'year', [h('b', null, '2027'), h('small', null, 'Calendar')], 'year', land ? '#4e665c' : null, 'Year Calendar 2027');
+    const star = tab('favorites', id === 'favorites', tabIcon('star', 'Favorites'), 'star', land ? '#edc366' : '#ffcd57', 'Favorites');
+    const note = tab('notes', id === 'notes', tabIcon('note', 'Notes'), 'note', land ? '#c8931d' : '#d2bc88', 'Notes');
+    const todo = tab('todo', id === 'todo', tabIcon('check', 'To-Do'), 'todo', land ? '#a25805' : '#fbe0c8', 'To-Do List');
     $('tabs-top').replaceChildren(...(land ? [home, h('span', { class: 'gap' }), star, todo, note, year] : [year, star, note, todo, h('span', { class: 'gap' })]));
     if (!land) {
       if (headInTabs(P[id])) $('tabs-top').append(S.title(id, P[id].title, { variant: 'sticker', class: 'in-tabs' }));
@@ -83,14 +85,35 @@
     const on = $('bottom-months').querySelector('.active');
     if (on) $('bottom-months').scrollLeft = on.offsetLeft - $('bottom-months').clientWidth / 2 + on.offsetWidth / 2;
   }
+  const PAGE_ICONS = {
+    cover: 'cover', menu: 'home', favorites: 'star', year: 'year', month: 'month', daily: 'clock', weekly: 'list', todo: 'check', shopping: 'bag', finances: 'wallet',
+    overview: 'cards', habits: 'leaf', tracker: 'bars', challenge: 'trophy', explore: 'compass', gratitude: 'heart',
+    books: 'books', reviews: 'quote', movies: 'film', cast: 'people', playlist: 'music', notes: 'note', cornell: 'cornell', blank: 'page'
+  };
+  const GROUPS = [
+    ['Start', '#f3c9c0', ['cover', 'menu', 'favorites']],
+    ['Plan', '#ffcd57', ['year', 'month', 'daily', 'weekly', 'todo', 'shopping', 'finances', 'overview']],
+    ['Track', '#afc78f', ['habits', 'tracker', 'challenge', 'explore', 'gratitude']],
+    ['Enjoy', '#a9cad6', ['books', 'reviews', 'movies', 'cast', 'playlist']],
+    ['Write', '#d9c5fb', ['notes', 'cornell', 'blank']]
+  ];
   function openDrawer() {
-    const link = (route, text) => h('a', { href: '#/' + route, class: current.id === route ? 'active' : '', onclick: () => dlg.close() }, text);
-    const dlg = S.dialog('All pages', h('nav', { class: 'drawer-nav', 'aria-label': 'All pages' }, link('cover', 'Cover'), link('menu', 'Main Menu'), link('favorites', 'Favorites'), S.ALL_PAGES.map((r) => link(r, P[r].name))), { class: 'drawer' });
+    const tile = (tag, props, icon, text) => h(tag, { ...props, class: 'page-tile ' + (props.class || '') }, h('span', { class: 'disc' }, S.icon(icon)), h('span', null, text));
+    const link = (route) => tile('a', { href: '#/' + route, class: current.id === route ? 'active' : '', 'aria-current': current.id === route ? 'page' : null, onclick: () => dlg.close() }, PAGE_ICONS[route], P[route].name);
+    const help = tile('button', { type: 'button', onclick: () => { dlg.close(); setTimeout(S.startTour); } }, 'help', S.lang() === 'id' ? 'Cara pakai' : 'How to use');
+    const dlg = S.dialog('All pages', h('nav', { class: 'drawer-nav', 'aria-label': 'All pages' }, GROUPS.map(([name, tone, routes], i) =>
+      h('section', { style: { '--tone': tone } }, h('h3', null, name), h('div', { class: 'page-tiles' }, routes.map(link), i ? null : help)))), { class: 'drawer' });
   }
 
   /* ---------- toolbar ---------- */
   const EDITIONS = [['auto', 'Auto', 'auto'], ['portrait', 'Portrait Edition', 'phone'], ['landscape', 'Landscape Edition', 'wide']];
   const setEdition = (v) => { S.state.settings.edition = v; S.save(); S.applySettings(); S.render(true); };
+  const EDITION_HINT = { auto: 'Follows your screen size', portrait: 'A tall book with rings on top', landscape: 'A wide book with colored tabs' };
+  const editionList = (after) => h('div', { class: 'edition-list', role: 'radiogroup', 'aria-label': 'Edition' }, EDITIONS.map(([v, t, i]) =>
+    h('label', null, h('input', { type: 'radio', name: 'edition', checked: S.state.settings.edition === v, onchange: () => { setEdition(v); if (after) after(); } }), S.icon(i), h('span', null, t, h('small', null, EDITION_HINT[v])))));
+  function openView() {
+    const dlg = S.dialog('View', [editionList(), h('p', { class: 'hint' }, 'Only the look changes. Everything you wrote stays the same.')], { class: 'small', actions: [S.btn('Done', () => dlg.close())] });
+  }
   const setScale = (n) => { S.state.settings.scale = Math.min(115, Math.max(90, n)); S.save(); S.applySettings(); S.growAll(document); };
   const scaler = () => {
     const out = h('output', { 'aria-live': 'polite' }, S.state.settings.scale + '%');
@@ -102,15 +125,16 @@
     const active = document.activeElement, bar = $('tools');
     const at = bar.contains(active) ? [...bar.querySelectorAll('button')].indexOf(active) : -1;
     const canStar = !['cover', 'menu', 'favorites'].includes(id), on = faves.includes(id);
-    const star = S.iconBtn('star', on ? 'Remove this page from favorites' : 'Add this page to favorites', () => {
+    const star = S.toolBtn('star', on && canStar ? 'Added' : 'Favorite', on ? 'Remove this page from favorites' : 'Add this page to favorites', () => {
       if (on) S.removeFrom(faves, id); else faves.push(id);
       S.save(); drawToolbar(); S.toast(on ? 'Removed from favorites.' : 'Added to favorites.');
     }, 'fave', !canStar);
     const who = S.state.profile.name.trim();
-    const profile = h('button', { type: 'button', class: 'icon-btn me', 'aria-label': who ? `Profile: ${who}` : 'Profile', title: who || 'Profile', onclick: S.openProfile }, S.avatar());
+    const profile = S.toolBtn(S.avatar(), 'Profile', who ? `Profile: ${who}` : 'Profile', S.openProfile, 'me');
+    const view = EDITIONS.find((e) => e[0] === s.edition);
     if (id === 'cover') $('to-cover').setAttribute('aria-current', 'page'); else $('to-cover').removeAttribute('aria-current');
     star.setAttribute('aria-pressed', String(on && canStar));
-    bar.replaceChildren(S.segments(EDITIONS, s.edition, setEdition, 'Edition'), scaler(), star, profile, S.iconBtn('gear', 'Settings and backup', openSettings));
+    bar.replaceChildren(...(S.layout.compact ? [S.toolBtn(view[2], 'View', `View: ${view[1]}`, openView, 'view-tool')] : [S.segments(EDITIONS, s.edition, setEdition, 'Edition'), scaler()]), star, profile, S.toolBtn('gear', 'Settings', 'Settings and backup', openSettings, 'gear'));
     if (at >= 0) { const b = bar.querySelectorAll('button')[at]; if (b) b.focus({ preventScroll: true }); }
   }
   /* ---------- profile: kept in this browser with the rest of the planner, there is no sign-in ---------- */
@@ -148,7 +172,8 @@
     let used = 0;
     try { used = new Blob([localStorage.getItem('sunny-planner-2027') || '']).size; } catch (e) { /* storage blocked */ }
     const dlg = S.dialog('Settings and backup', [
-      h('section', null, h('h3', null, 'Edition'), h('div', { class: 'edition-list', role: 'radiogroup', 'aria-label': 'Edition' }, EDITIONS.map(([v, t, i]) => h('label', null, h('input', { type: 'radio', name: 'edition', checked: S.state.settings.edition === v, onchange: () => setEdition(v) }), S.icon(i), v === 'auto' ? 'Auto, by screen size' : t)))),
+      h('section', null, h('h3', null, 'Help'), h('div', { class: 'button-row' }, S.btn(S.lang() === 'id' ? 'Mulai tur penggunaan' : 'Take the guided tour', () => { dlg.close(); setTimeout(S.startTour); }, { icon: 'help' }), S.langPick(() => { dlg.close(); S.render(true); openSettings(); }))),
+      h('section', null, h('h3', null, 'Edition'), editionList()),
       h('section', null, h('h3', null, 'Text size'), scaler()),
       h('section', null, h('h3', null, 'Numbers and currency'), S.select([['plain', 'Plain: 1,234.50'], ['USD', 'Dollar: $1,234.50'], ['IDR', 'Indonesian rupiah: Rp 1.234,50']], S.state.settings.currency, (v) => { S.state.settings.currency = v; S.save(); S.render(true); }, 'Numbers and currency')),
       h('section', null, h('h3', null, 'Backup'), h('p', { class: 'hint' }, `Your planner lives only in this browser (about ${Math.max(1, Math.round(used / 1024)).toLocaleString('en-US')} KB used). Export a backup now and then, and use it to move to another device.`),
@@ -162,7 +187,7 @@
   S.applySettings();
   $('open-drawer').addEventListener('click', openDrawer);
   $('open-drawer').prepend(S.icon('menu'));
-  $('to-cover').append(S.icon('cover'));
+  $('to-cover').firstChild.append(S.icon('cover'));
   $('bottom-home').prepend(S.icon('home'));
   window.addEventListener('hashchange', navigate);
   let resize;
@@ -183,5 +208,6 @@
   current = parse();
   S.render();
   if (problem) S.toast(problem, null, true);
+  else if (current.id !== 'cover') S.offerTour();
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { /* offline copy is optional */ });
 })();

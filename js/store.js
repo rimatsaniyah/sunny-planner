@@ -44,7 +44,7 @@
   const CAST = ['Top Dudes !', 'Queen Bees !', 'Power Squads', 'Wingmen / Wingwomen', 'Hero Vibes', 'Villain Squad', 'Laugh Masters', 'Emo Feels', 'Family Dynamics'];
 
   const SCHEMA = obj({
-    settings: obj({ edition: one('auto', 'portrait', 'landscape'), scale: int(100, 90, 115), currency: one('plain', 'USD', 'IDR') }),
+    settings: obj({ edition: one('auto', 'portrait', 'landscape'), scale: int(100, 90, 115), currency: one('plain', 'USD', 'IDR'), lang: one('', 'id', 'en'), toured: bool() }),
     profile: obj({ name: str('', 60), about: str('', 200), img: img() }),
     favorites: list(str('', 40), () => ['challenge']),
     days: map(obj({ events: list(T.event), note: str() }), DATE),

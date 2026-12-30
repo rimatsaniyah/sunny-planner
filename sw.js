@@ -1,9 +1,9 @@
 /* Offline copy of the app shell. Network first, so a new deploy shows up on the next online visit. */
-const CACHE = 'sunny-planner-2027-v2';
+const CACHE = 'sunny-planner-2027-v3';
 const art = ['bookshelf', 'cover-landscape', 'cover-portrait', 'daisies-left', 'daisies-right', 'daisy-big', 'daisy-cluster', 'daisy-leaf', 'paper-green', 'stem-double', 'stem-single', 'taped-card', 'torn-dark-bottom', 'torn-dark-top', 'torn-menu-bottom', 'torn-top', 'torn-wide'];
 const fonts = ['caveat-latin-600', 'kaushan-script-latin-400', 'montserrat-latin-500', 'montserrat-latin-600', 'montserrat-latin-700', 'poppins-latin-400', 'poppins-latin-500', 'poppins-latin-700', 'space-mono-latin-400'];
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/base.css', 'css/notebook.css', 'css/pages.css', 'css/print.css',
-  'js/lettering.js', 'js/util.js', 'js/store.js', 'js/pages-planning.js', 'js/pages-journal.js', 'js/app.js', 'assets/icons/icon-192.png',
+  'js/lettering.js', 'js/util.js', 'js/store.js', 'js/pages-planning.js', 'js/pages-journal.js', 'js/tour.js', 'js/app.js', 'assets/icons/icon-192.png',
   ...art.map((n) => `assets/art/${n}.webp`), ...fonts.map((n) => `assets/fonts/${n}-normal.woff2`)];
 
 self.addEventListener('install', (e) => {

@@ -42,8 +42,28 @@
     star: '<path d="m12 3 2.7 5.9 6.3.7-4.7 4.3 1.3 6.3L12 17l-5.6 3.2 1.3-6.3L3 9.6l6.3-.7z"/>',
     note: '<path d="M18 11V4.500a1.500 1.500 0 0 0-1.500-1.500h-11A1.500 1.500 0 0 0 4 4.500v15A1.500 1.500 0 0 0 5.500 21h11a1.500 1.500 0 0 0 1.500-1.500V18M7.500 7.500h7M7.500 11h5M7.500 14.500h3.500M21 8.500l-7 7-.8 2.800 2.800-.8 7-7z"/>',
     check: '<path d="M20 11.500V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10.500M8 11.500l3.500 3.500L21 5"/>',
-    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.800v3M12 18.200v3M2.800 12h3M18.200 12h3M5.500 5.500l2.100 2.100M16.400 16.400l2.100 2.100M5.500 18.500l2.100-2.100M16.400 7.600l2.100-2.100"/>',
+    gear: '<circle cx="12" cy="12" r="2.900"/><path d="M10.2 5.2L10.5 2.5L13.5 2.5L13.8 5.2L15.5 5.9L17.6 4.2L19.8 6.4L18.1 8.5L18.8 10.2L21.5 10.5L21.5 13.5L18.8 13.8L18.1 15.5L19.8 17.6L17.6 19.8L15.5 18.1L13.8 18.8L13.5 21.5L10.5 21.5L10.2 18.8L8.5 18.1L6.4 19.8L4.2 17.6L5.9 15.5L5.2 13.8L2.5 13.5L2.5 10.5L5.2 10.2L5.9 8.5L4.2 6.4L6.4 4.2L8.5 5.9z"/>',
     cover: '<path d="M6.500 3H18a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 18 21H6.500A2 2 0 0 1 4.500 19V5a2 2 0 0 1 2-2zM8 3v18"/><circle cx="13.700" cy="10.500" r="1.200"/><circle cx="13.700" cy="7.900" r="1.300"/><circle cx="16.200" cy="9.700" r="1.300"/><circle cx="15.200" cy="12.600" r="1.300"/><circle cx="12.200" cy="12.600" r="1.300"/><circle cx="11.200" cy="9.700" r="1.300"/>',
+    year: '<rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/><path fill="currentColor" stroke="none" d="M7 12.300h2v2H7zM11 12.300h2v2h-2zM15 12.300h2v2h-2zM7 16h2v2H7zM11 16h2v2h-2z"/>',
+    month: '<rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4M9.500 13.500 12 12v6"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l3.500 2.500"/>',
+    list: '<path d="m3.500 6 1.500 1.500L8 4.500M3.500 12 5 13.500l3-3M3.500 18 5 19.500l3-3M11.500 6H20M11.500 12H20M11.500 18H20"/>',
+    bag: '<path d="M5.500 8h13l1 12.500h-15zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/>',
+    wallet: '<path d="M18 7.500V5a1.500 1.500 0 0 0-1.500-1.500H5.500a2 2 0 0 0 0 4H19A1.500 1.500 0 0 1 20.500 9v10a1.500 1.500 0 0 1-1.500 1.500H5.500a2 2 0 0 1-2-2v-13M20.500 12H16a2 2 0 0 0 0 4h4.500"/>',
+    cards: '<rect x="3.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.500"/>',
+    leaf: '<path d="M5 19c0-9 4-14 15-15 .500 11-4.500 16-13 14.500M4 21C6 16 9.500 12 14 9.500"/>',
+    bars: '<path d="M4 20.500h16M6.500 17v-5M12 17V5M17.500 17V8.500"/>',
+    trophy: '<path d="M7.500 4h9v6a4.500 4.500 0 0 1-9 0zM7.500 5.500H4c0 3.500 1.500 5 3.800 5M16.500 5.500H20c0 3.500-1.500 5-3.800 5M12 14.500V18M8 20.500h8M9.500 18h5"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="m15.500 8.500-2 5-5 2 2-5z"/>',
+    heart: '<path d="M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 20z"/>',
+    books: '<path d="M4 4h4v16H4zM8 6.500h4V20H8zM13.200 7.200l3.700-1.200 4 13-3.700 1.200zM4 16h4M8 10h4"/>',
+    quote: '<path d="M4 4.500h16v12h-9L6.500 20.500v-4H4z"/><path d="m12 7 1.100 2.200 2.400.300-1.800 1.700.5 2.400L12 12.500l-2.200 1.100.5-2.400-1.800-1.700 2.400-.300z"/>',
+    film: '<rect x="3.500" y="9.500" width="17" height="11" rx="1.500"/><path d="M3.500 9.500 3 6.500l16.500-3 .5 3zM8 5.600l2 2.900M13.500 4.600l2 2.900"/>',
+    people: '<circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6M15.500 5.300a3.500 3.500 0 0 1 0 6.400M18 14.700c2 .8 3.200 2.600 3.500 5.300"/>',
+    music: '<circle cx="6.500" cy="17.500" r="3"/><circle cx="17" cy="15.500" r="3"/><path d="M9.500 17.500V6L20 4v11.500"/>',
+    cornell: '<rect x="4" y="3.500" width="16" height="17" rx="1.500"/><path d="M4 7.500h16M9.500 7.500v8.500M4 16h16"/>',
+    page: '<path d="M6 3h8.500L19 7.500V21H6zM14 3v5h5"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.300 9.500c0-3.600 5.400-3.400 5.400-.2 0 2-2.700 2.200-2.700 4.400M12 16.700v.3"/>',
     user: '<circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
@@ -253,6 +273,8 @@
     return h('button', { type: 'button', class: 'btn ' + (o.class || ''), onclick, 'aria-label': o.aria, disabled: o.disabled, title: o.title }, o.icon ? S.icon(o.icon) : null, label);
   };
   S.iconBtn = (icon, aria, onclick, cls, disabled) => h('button', { type: 'button', class: 'icon-btn ' + (cls || ''), 'aria-label': aria, title: aria, onclick, disabled }, S.icon(icon));
+  /* Icon with its name underneath, so nobody has to guess what it does. */
+  S.toolBtn = (icon, caption, aria, onclick, cls, disabled) => h('button', { type: 'button', class: 'tool ' + (cls || ''), 'aria-label': aria, title: aria, onclick, disabled }, h('span', { class: 'disc' }, typeof icon === 'string' ? S.icon(icon) : icon), h('small', null, caption));
   S.segments = (items, value, onpick, label) => h('div', { class: 'segments', role: 'group', 'aria-label': label },
     items.map(([v, t, icon]) => h('button', { type: 'button', 'aria-pressed': String(v === value), 'aria-label': icon ? t : null, title: icon ? t : null, onclick: () => onpick(v) }, icon ? S.icon(icon) : null, h('span', null, t.split(' Edition')[0], t.endsWith(' Edition') ? h('span', { class: 'ed' }, ' Edition') : null))));
 
