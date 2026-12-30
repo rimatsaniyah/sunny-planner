@@ -38,11 +38,13 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies, no account, no s
 | Movie Tracker | Poster, stars, date watched, notes |
 | Favorite Cast | Photo cards with editable category labels |
 | Playlist! | Covers, titles, artists and links; YouTube and Spotify links play in the card, other links open in a new tab |
+| All Notes | Every note, Cornell note and blank page you have written, newest first, with search |
 | Notes!, Cornell Notes, Blank Page | Multiple pages each; Notes and Blank Page switch between lined, grid, dots and blank paper |
 
 ### Utilities
 
 - Guided tour of the real buttons, in Indonesian or English. It is offered once and can be replayed from the cover, the page list or Settings
+- A **+** button that stays in reach on Notes, Cornell Notes, Blank Page, All Notes, To-Do List and Explore
 - Every toolbar button and quick tab shows its name under the icon
 - Autosave, with the save state shown in the toolbar (on phones, only when a save fails)
 - JSON backup and restore

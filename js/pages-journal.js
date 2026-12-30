@@ -260,35 +260,81 @@
   };
 
   /* ---------- notes, cornell, blank: stacks of pages with one pager ---------- */
-  function pager(key, type, view) {
+  const KINDS = { notes: ['note', 'Notes', 'note'], cornell: ['cornell', 'Cornell', 'cornell'], blank: ['blank', 'Blank Page', 'page'] };
+  const textOf = (n) => [n.title, n.topic, n.body, n.ideas, n.notes, n.summary].filter((x) => x && x.trim());
+  const written = () => Object.keys(KINDS).flatMap((key) => S.state[key].map((n, i) => ({ key, n, i, text: textOf(n) }))).filter((x) => x.text.length);
+  const allLabel = () => `All notes (${written().length})`;
+  const stamp = (n) => () => { n.at = new Date().toISOString(); document.querySelector('.all-notes').lastChild.textContent = allLabel(); };
+  // An untouched page is reused, so tapping + twice does not pile up empty pages.
+  const addPage = (key) => () => {
     const list = S.state[key];
-    if (!list.length) list.push(S.make(type));
+    let i = list.findIndex((n) => !textOf(n).length);
+    if (i < 0) { i = list.push(S.make(KINDS[key][0])) - 1; S.save(); }
+    S.view[key] = i;
+    S.render();
+    window.scrollTo(0, 0);
+    document.querySelector('#page :is(.note-title, .writing)').focus({ preventScroll: true });
+  };
+  function pager(key, view) {
+    const list = S.state[key];
+    if (!list.length) list.push(S.make(KINDS[key][0]));
     const at = Math.min(S.view[key] || 0, list.length - 1), show = (i) => { S.view[key] = i; S.render(true); };
     const bar = h('div', { class: 'controls' }, S.iconBtn('prev', 'Previous page', () => show(at - 1), '', at === 0), h('span', { class: 'count' }, `Page ${at + 1} of ${list.length}`), S.iconBtn('next', 'Next page', () => show(at + 1), '', at === list.length - 1),
-      S.btn('New page', () => { list.push(S.make(type)); S.save(); show(list.length - 1); }, { icon: 'plus' }), list.length > 1 ? S.btn('Delete page', () => S.undoable('Page deleted.', () => S.removeFrom(S.state[key], list[at])), { class: 'quiet' }) : null, view && view(list[at]));
+      S.btn(allLabel(), () => S.go('notelist'), { class: 'quiet all-notes', icon: 'stack' }), list.length > 1 ? S.btn('Delete page', () => S.undoable('Page deleted.', () => S.removeFrom(S.state[key], list[at])), { class: 'quiet' }) : null, view && view(list[at]));
     return [list[at], bar];
   }
   const paperPick = (n) => S.segments([['lined', 'Lined'], ['grid', 'Grid'], ['dots', 'Dots'], ['blank', 'Blank']], n.paper, (p) => { n.paper = p; S.save(); S.render(true); }, 'Paper');
   P.notes = {
-    name: 'Notes', keys: ['notes'], tone: '#c8931d', sticker: true, title: 'Notes!',
+    name: 'Notes', keys: ['notes'], tone: '#c8931d', sticker: true, title: 'Notes!', add: ['New note', addPage('notes')],
     render() {
-      const [n, bar] = pager('notes', 'note', paperPick);
-      return [S.head('notes'), bar, h('div', { class: 'pad' }, h('div', { class: 'pad-inner paper-' + n.paper }, S.input(n, 'title', { label: 'Note title', placeholder: 'Title', class: 'note-title' }), S.area(n, 'body', { label: 'Note', rows: 22, class: 'writing' }))), S.footer()];
+      const [n, bar] = pager('notes', paperPick), on = stamp(n);
+      return [S.head('notes'), bar, h('div', { class: 'pad' }, h('div', { class: 'pad-inner paper-' + n.paper }, S.input(n, 'title', { label: 'Note title', placeholder: 'Title', class: 'note-title', on }), S.area(n, 'body', { label: 'Note', rows: 22, class: 'writing', on }))), S.footer()];
     }
   };
   P.cornell = {
-    name: 'Cornell Notes', keys: ['cornell'], tone: '#c8931d', sticker: true, title: 'Cornell Notes',
+    name: 'Cornell Notes', keys: ['cornell'], tone: '#c8931d', sticker: true, title: 'Cornell Notes', add: ['New page', addPage('cornell')],
     render() {
-      const [n, bar] = pager('cornell', 'cornell');
-      const part = (k, t, rows) => h('label', { class: 'co-' + k }, h('span', null, t), S.area(n, k, { label: t, rows, class: 'writing' }));
+      const [n, bar] = pager('cornell'), on = stamp(n);
+      const part = (k, t, rows) => h('label', { class: 'co-' + k }, h('span', null, t), S.area(n, k, { label: t, rows, class: 'writing', on }));
       return [S.head('cornell'), bar, h('div', { class: 'pad' }, h('div', { class: 'pad-inner paper-grid cornell' }, part('topic', 'Topic / Essential Question :', 2), part('ideas', 'Question & Ideas :', S.layout.compact ? 6 : 16), part('notes', 'Notes :', S.layout.compact ? 12 : 16), part('summary', 'Summary :', 4))), S.footer()];
     }
   };
   P.blank = {
-    name: 'Blank Page', keys: ['blank'], tone: '#cebf9f', sticker: true, title: 'Blank Page',
+    name: 'Blank Page', keys: ['blank'], tone: '#cebf9f', sticker: true, title: 'Blank Page', add: ['New page', addPage('blank')],
     render() {
-      const [n, bar] = pager('blank', 'blank', paperPick);
-      return [S.head('blank'), bar, h('div', { class: 'blank-page paper-' + n.paper }, S.area(n, 'body', { label: 'Blank page', rows: 26, class: 'writing', placeholder: 'Write anything...' })), S.footer()];
+      const [n, bar] = pager('blank', paperPick);
+      return [S.head('blank'), bar, h('div', { class: 'blank-page paper-' + n.paper }, S.area(n, 'body', { label: 'Blank page', rows: 26, class: 'writing', placeholder: 'Write anything...', on: stamp(n) })), S.footer()];
+    }
+  };
+
+  /* ---------- all notes: everything written on the three pages above, newest first ---------- */
+  P.notelist = {
+    name: 'All Notes', keys: [], tone: '#c8931d',
+    add: ['New note', () => { S.go('notes'); window.addEventListener('hashchange', () => P.notes.add[1](), { once: true }); }],
+    render() {
+      const v = (S.view.notelist = S.view.notelist || { q: '', kind: 'all' });
+      const all = written().sort((a, b) => b.n.at.localeCompare(a.n.at) || b.i - a.i);
+      const grid = h('div', { class: 'note-list' }), count = h('span', { class: 'count', role: 'status' });
+      const day = (iso) => { const d = new Date(iso); return iso && !isNaN(d) ? d.toLocaleDateString(S.lang() === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' }) : ''; };
+      const card = ({ key, n, i, text }) => {
+        const [first, ...rest] = text, head = first.trim().split('\n')[0];
+        const more = [first.trim().slice(head.length), ...rest].join(' ').replace(/\s+/g, ' ').trim();
+        return h('article', { class: 'note-card' },
+          h('button', { type: 'button', class: 'note-open', onclick: () => { S.view[key] = i; S.go(key); } }, h('strong', null, head.slice(0, 120)), more ? h('span', { class: 'snip' }, more.slice(0, 220)) : null,
+            h('span', { class: 'note-meta' }, S.icon(KINDS[key][2]), KINDS[key][1], day(n.at) ? h('time', { datetime: n.at }, day(n.at)) : null)),
+          S.iconBtn('x', `Delete ${head.slice(0, 40)}`, () => S.undoable('Note deleted.', () => S.removeFrom(S.state[key], n)), 'ghosty corner'));
+      };
+      const draw = () => {
+        const q = v.q.trim().toLowerCase();
+        const hits = all.filter((x) => (v.kind === 'all' || x.key === v.kind) && (!q || x.text.join('\n').toLowerCase().includes(q)));
+        count.textContent = `${hits.length} ${hits.length === 1 ? 'note' : 'notes'}`;
+        grid.replaceChildren(...(hits.length ? hits.map(card) : [h('p', { class: 'hint center' }, all.length ? 'No note matches.' : 'Nothing written yet. Tap New note to start.')]));
+      };
+      draw();
+      return [S.title('notelist', 'All Notes'),
+        h('div', { class: 'controls' }, h('input', { type: 'search', class: 'note-search', placeholder: 'Search notes...', 'aria-label': 'Search notes', value: v.q, oninput: (e) => { v.q = e.target.value; draw(); } }),
+          S.segments([['all', 'All'], ...Object.entries(KINDS).map(([k, x]) => [k, x[1].split(' ')[0]])], v.kind, (k) => { v.kind = k; S.render(true); }, 'Kind of note'), count),
+        grid, S.footer()];
     }
   };
 })();

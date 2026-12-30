@@ -49,6 +49,9 @@
     main.replaceChildren(...[page.render(param)].flat().filter(Boolean));
     S.growAll(main);
     document.title = (page.label ? page.label(param) : page.name) + ' | Sunny Planner 2027';
+    // The + button sits outside the page so it stays in reach while a long list scrolls.
+    $('fab').replaceChildren(...(page.add ? [S.btn(page.add[0], page.add[1], { icon: 'plus', class: 'fab' })] : []));
+    document.body.classList.toggle('has-fab', !!page.add);
     drawTabs(id, param);
     drawToolbar();
     if (keepScroll) window.scrollTo(0, y);
@@ -88,14 +91,14 @@
   const PAGE_ICONS = {
     cover: 'cover', menu: 'home', favorites: 'star', year: 'year', month: 'month', daily: 'clock', weekly: 'list', todo: 'check', shopping: 'bag', finances: 'wallet',
     overview: 'cards', habits: 'leaf', tracker: 'bars', challenge: 'trophy', explore: 'compass', gratitude: 'heart',
-    books: 'books', reviews: 'quote', movies: 'film', cast: 'people', playlist: 'music', notes: 'note', cornell: 'cornell', blank: 'page'
+    books: 'books', reviews: 'quote', movies: 'film', cast: 'people', playlist: 'music', notes: 'note', cornell: 'cornell', blank: 'page', notelist: 'stack'
   };
   const GROUPS = [
     ['Start', '#f3c9c0', ['cover', 'menu', 'favorites']],
     ['Plan', '#ffcd57', ['year', 'month', 'daily', 'weekly', 'todo', 'shopping', 'finances', 'overview']],
     ['Track', '#afc78f', ['habits', 'tracker', 'challenge', 'explore', 'gratitude']],
     ['Enjoy', '#a9cad6', ['books', 'reviews', 'movies', 'cast', 'playlist']],
-    ['Write', '#d9c5fb', ['notes', 'cornell', 'blank']]
+    ['Write', '#d9c5fb', ['notes', 'notelist', 'cornell', 'blank']]
   ];
   function openDrawer() {
     const tile = (tag, props, icon, text) => h(tag, { ...props, class: 'page-tile ' + (props.class || '') }, h('span', { class: 'disc' }, S.icon(icon)), h('span', null, text));

@@ -33,7 +33,7 @@
   };
   const LANDSCAPE = ['month', 'todo', 'daily', 'weekly', 'shopping', 'finances', 'overview', 'notes'];
   const MORE = ['cover', 'year', 'favorites', 'habits', 'tracker', 'challenge', 'explore', 'gratitude', 'books', 'reviews', 'movies', 'cast', 'playlist', 'cornell', 'blank'];
-  const PORTRAIT = ['year', 'todo', 'daily', 'habits', 'shopping', 'overview', 'challenge', 'explore', 'gratitude', 'tracker', 'books', 'reviews', 'movies', 'cast', 'playlist', 'notes', 'cornell', 'blank', 'month', 'weekly', 'finances'];
+  const PORTRAIT = ['year', 'todo', 'daily', 'habits', 'shopping', 'overview', 'challenge', 'explore', 'gratitude', 'tracker', 'books', 'reviews', 'movies', 'cast', 'playlist', 'notes', 'notelist', 'cornell', 'blank', 'month', 'weekly', 'finances'];
   S.ALL_PAGES = PORTRAIT;
   P.menu = {
     name: 'Main Menu', keys: [], tone: '#ab948c', paper: 'menu',
@@ -150,6 +150,14 @@
 
   /* ---------- to-do list and explore share the same pill rows ---------- */
   const PRIO = [['', 'Priority'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High']];
+  const isOpen = (v) => v.show !== 'done' && v.prio === 'any';
+  const addPill = (key) => () => {
+    if (!isOpen(S.view[key])) { S.view[key] = { show: 'all', prio: 'any' }; S.render(); }
+    let el = document.querySelector('.pill-row.is-blank textarea');
+    if (!el) { S.render(true); el = document.querySelector('.pill-row.is-blank textarea'); } // every blank row has been used
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ block: 'center' });
+  };
   function pillPage(cfg) {
     return function () {
       const v = (S.view[cfg.key] = S.view[cfg.key] || { show: 'all', prio: 'any' });
@@ -171,32 +179,26 @@
         rows.append(row);
       };
       shown.forEach((x) => addRow(x));
-      const open = v.show !== 'done' && v.prio === 'any';
+      const open = isOpen(v);
       const pad = open ? Math.max(3, (S.layout.compact ? 8 : S.layout.edition === 'landscape' ? cfg.wide : 11) - shown.length) : 0;
       for (let i = 0; i < pad; i++) { const [item, join] = S.ghost(list, () => S.make(cfg.type)); addRow(item, join); }
-      const add = () => {
-        if (!open) { S.view[cfg.key] = { show: 'all', prio: 'any' }; S.render(); }
-        const el = document.querySelector('.pill-row.is-blank textarea');
-        if (el) el.focus();
-      };
       return [S.title(cfg.key, cfg.title, { variant: S.layout.edition === 'portrait' ? 'sticker' : 'shadow' }),
-        h('div', { class: 'controls' }, S.btn(cfg.add, add, { icon: 'plus' }),
-          S.segments([['all', 'All'], ['open', 'Open'], ['done', 'Done']], v.show, (x) => { v.show = x; S.render(); }, 'Show'),
+        h('div', { class: 'controls' }, S.segments([['all', 'All'], ['open', 'Open'], ['done', 'Done']], v.show, (x) => { v.show = x; S.render(); }, 'Show'),
           cfg.key === 'todo' ? S.select([['any', 'Any priority'], ...PRIO.slice(1)], v.prio, (x) => { v.prio = x; S.render(); }, 'Filter by priority', 'pill-select') : null, count),
         shown.length || pad ? rows : h('p', { class: 'hint center' }, 'Nothing here with this filter.'), S.footer()];
     };
   }
   P.todo = {
-    name: 'To-Do List', menu: 'To Do List !', keys: ['todo'], tone: '#a25805', paper: 'torn',
+    name: 'To-Do List', menu: 'To Do List !', keys: ['todo'], tone: '#a25805', paper: 'torn', add: ['New to-do', addPill('todo')],
     render: pillPage({
-      key: 'todo', type: 'todo', title: 'To-Do List!', add: 'Add to-do', itemLabel: 'To-do', wide: 24,
+      key: 'todo', type: 'todo', title: 'To-Do List!', itemLabel: 'To-do', wide: 24,
       third: (item, touch) => { const el = S.select(PRIO, item.priority, (x) => { item.priority = x; el.dataset.p = x; touch(); S.save(); }, 'Priority', 'prio'); el.dataset.p = item.priority; return el; }
     })
   };
   P.explore = {
-    name: 'Explore Something New', menu: 'Explore New Things', keys: ['explore'], tone: '#89af75', paper: 'torn',
+    name: 'Explore Something New', menu: 'Explore New Things', keys: ['explore'], tone: '#89af75', paper: 'torn', add: ['New idea', addPill('explore')],
     render: pillPage({
-      key: 'explore', type: 'explore', title: 'Explore Something New!', add: 'Add experience', itemLabel: 'New thing to try', wide: 16,
+      key: 'explore', type: 'explore', title: 'Explore Something New!', itemLabel: 'New thing to try', wide: 16,
       third: (item, touch) => S.line(item, 'when', { label: 'When or where', placeholder: 'When?', on: touch })
     })
   };
