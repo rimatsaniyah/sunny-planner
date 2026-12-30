@@ -1,0 +1,22 @@
+/* Print / Save as PDF: one clean notebook page, no app controls. */
+* { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+html { font-size: 10px !important; }
+body, .desk { background: none !important; padding: 0 !important; }
+.toolbar, .bottombar, #toast, .skip, .controls, .quickbar, .tabs-top .tab, .tabs-side, .tabs-month, .ghosty, .btn, .rings, dialog { display: none !important; }
+.controls:has(.week-of, .grand) { display: flex !important; }
+.controls:has(.week-of, .grand) :is(.segments, .icon-btn) { display: none !important; }
+.book { display: block !important; max-width: none !important; padding: 0 !important; }
+.book::before { display: none; }
+.tabs-top { display: block !important; padding: 0 !important; }
+.tabs-top .in-tabs { justify-content: center; margin: 0 0 .4rem; }
+.frame { box-shadow: none; border-radius: 0 !important; }
+.sheet { min-height: 0; padding-top: 1rem; }
+.table-scroll { overflow: visible; }
+.compact .habit-table.by-month, .habit-table.by-month, .compact .day-table, .day-table { min-width: 0; }
+.habit-table.by-month .chk.round { width: .95rem !important; height: .95rem !important; }
+::placeholder { color: transparent !important; }
+.box, .mini-month, .ov-card, .fin, .review, .movie, .polaroid, .track, .tile, .week-day, .dr-list, .wish-row, .pill-row, tr { break-inside: avoid; }
+.year-grid { gap: 1rem 1.6rem; } .mini-days button { min-height: 1.5rem !important; }
+.cover { min-height: 0; }
+
+.date-row .icon-btn, .month-side .segments { display: none !important; }
