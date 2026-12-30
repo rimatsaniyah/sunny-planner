@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunny Planner 2027 (@bysunny)</title>
+<meta name="description" content="Interactive 2027 aesthetic planner web app inspired by @bysunny Landscape & Portrait PDF editions, responsive across mobile and desktop with offline localStorage persistence.">
+<meta name="theme-color" content="#efe0cd">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="preload" href="assets/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/notebook.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+<style id="print-size"></style>
+</head>
+<body data-edition="portrait">
+<a class="skip" href="#page" onclick="document.getElementById('page').focus();return false">Skip to page</a>
+<header class="toolbar">
+  <a class="brand" href="#/menu"><b>Sunny<i> Planner</i></b> <span>2027</span></a>
+  <span id="save-status" role="status">Saved</span>
+  <div id="tools" class="tools"></div>
+</header>
+<div class="desk">
+  <div class="book">
+    <div class="rings" aria-hidden="true"></div>
+    <nav id="tabs-top" class="tabs-top" aria-label="Quick tabs"></nav>
+    <nav id="tabs-side" class="tabs-side" aria-label="Page tabs"></nav>
+    <nav id="tabs-month" class="tabs-month" aria-label="Month tabs"></nav>
+    <div class="frame"><div class="stitch"><main id="page" class="sheet" tabindex="-1"></main></div></div>
+  </div>
+</div>
+<div class="bottombar">
+  <a id="bottom-home" href="#/menu">Menu</a>
+  <nav id="bottom-months" aria-label="Months"></nav>
+  <button id="open-drawer" type="button">Pages</button>
+</div>
+<div id="toast" role="status" hidden></div>
+<noscript><p style="padding:2rem">Sunny Planner needs JavaScript to run.</p></noscript>
+<script src="js/lettering.js"></script>
+<script src="js/util.js"></script>
+<script src="js/store.js"></script>
+<script src="js/pages-planning.js"></script>
+<script src="js/pages-journal.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
