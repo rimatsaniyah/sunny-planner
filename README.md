@@ -45,7 +45,7 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies, no account, no s
 
 - Interface in Indonesian or English, chosen in **Settings > Language**. It starts in the browser's language; what you write is never translated
 - Guided tour of the real buttons, in Indonesian or English. It is offered once and can be replayed from the cover, the page list or Settings
-- A **+** button that stays in reach on Notes, Cornell Notes, Blank Page, All Notes, To-Do List and Explore
+- A **+** button for a new note next to the paper choices on the note pages, and one that stays in reach on To-Do List and Explore
 - Every toolbar button and quick tab shows its name under the icon
 - Autosave, with the save state shown in the toolbar (on phones, only when a save fails)
 - JSON backup and restore

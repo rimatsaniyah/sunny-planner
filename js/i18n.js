@@ -92,7 +92,7 @@
     'Add a link to this track first.': 'Tambahkan tautan ke lagu ini dulu.', 'That link needs to start with https://': 'Tautan harus diawali https://', 'End of the playlist.': 'Akhir playlist.', 'Start of the playlist.': 'Awal playlist.',
 
     /* notes */
-    'Previous page': 'Halaman sebelumnya', 'Next page': 'Halaman berikutnya', 'Page {n} of {n}': 'Halaman {n} dari {n}', 'All notes ({n})': 'Semua catatan ({n})', 'Delete page': 'Hapus halaman', 'Page deleted.': 'Halaman dihapus.', 'New note': 'Catatan baru', 'New page': 'Halaman baru',
+    'Previous page': 'Halaman sebelumnya', 'Next page': 'Halaman berikutnya', 'Page {n} of {n}': 'Halaman {n} dari {n}', 'All notes ({n})': 'Semua catatan ({n})', 'Delete page': 'Hapus halaman', 'Page deleted.': 'Halaman dihapus.', 'New': 'Baru', 'New note': 'Catatan baru', 'New page': 'Halaman baru',
     'Paper': 'Kertas', 'Lined': 'Garis', 'Grid': 'Kotak', 'Dots': 'Titik', 'Blank': 'Kosong', 'Note title': 'Judul catatan', 'Topic / Essential Question :': 'Topik / Pertanyaan Utama :', 'Question & Ideas :': 'Pertanyaan & Ide :', 'Notes :': 'Catatan :', 'Summary :': 'Rangkuman :', 'Write anything...': 'Tulis apa saja...',
     'Search notes...': 'Cari catatan...', 'Search notes': 'Cari catatan', 'Kind of note': 'Jenis catatan', 'Cornell': 'Cornell', '{n} note': '{n} catatan', '{n} notes': '{n} catatan', 'No note matches.': 'Tidak ada catatan yang cocok.', 'Nothing written yet. Tap New note to start.': 'Belum ada tulisan. Ketuk Catatan baru untuk mulai.', 'Note deleted.': 'Catatan dihapus.', 'Delete {}': 'Hapus {}',
 

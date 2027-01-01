@@ -106,6 +106,15 @@
 .pill textarea:focus { background: none; }
 .pill-third { padding: .1rem .5rem; }
 .prio { width: 100%; border: 0; background: none; min-height: 2.1rem; font-weight: 600; font-size: .85rem; }
+.paper-row { display: flex; gap: .5rem; align-items: center; justify-content: center; }
+.btn.add-note { background: var(--sun); }
+.paper-row .segments button { padding-inline: .5rem; }
+.compact .paper-row { width: 100%; gap: .35rem; }
+.compact .controls .paper-row button { font-size: min(.84rem, 3.3vw); white-space: nowrap; }
+.compact .controls .paper-row .segments button { padding-inline: .1rem; }
+.compact .paper-row .segments { flex: 0 1 17rem; }
+.compact .paper-row .segments button { flex: 1 1 auto; }
+.compact .controls .paper-row .add-note { flex: none; padding-inline: .4rem .55rem; gap: .15rem; }
 :lang(id) .prio { font-size: .74rem; }
 .compact .controls .segments:lang(id) button { padding-inline: .45rem; }
 .month-side .segments:lang(id) button { padding-inline: .45rem; }
