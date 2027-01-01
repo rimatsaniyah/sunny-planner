@@ -126,7 +126,7 @@
 
   /* ---------- load / save ---------- */
   let timer = null, blocked = false, rev = 0;
-  const setStatus = (t, bad) => { const el = document.getElementById('save-status'); if (el) { el.textContent = t; el.classList.toggle('bad', !!bad); } };
+  const setStatus = (t, bad) => { const el = document.getElementById('save-status'); if (el) { el.dataset.t = t; el.textContent = S.t(t); el.classList.toggle('bad', !!bad); } };
 
   function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   S.load = function () {

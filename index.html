@@ -17,32 +17,33 @@
 <style id="print-size"></style>
 </head>
 <body data-edition="portrait">
-<a class="skip" href="#page" onclick="document.getElementById('page').focus();return false">Skip to page</a>
+<a class="skip" href="#page" data-t="Skip to page" onclick="document.getElementById('page').focus();return false">Skip to page</a>
 <header class="toolbar">
-  <a id="to-cover" class="tool" href="#/cover" aria-label="Back to cover" title="Back to cover"><span class="disc"></span><small>Cover</small></a>
+  <a id="to-cover" class="tool" href="#/cover" data-t-label="Back to cover" aria-label="Back to cover" title="Back to cover"><span class="disc"></span><small data-t="Cover">Cover</small></a>
   <a class="brand" href="#/menu"><b>Sunny<i> Planner</i></b> <span>2027</span></a>
-  <span id="save-status" role="status">Saved</span>
+  <span id="save-status" role="status" data-t="Saved">Saved</span>
   <div id="tools" class="tools"></div>
 </header>
 <div class="desk">
   <div class="book">
     <div class="rings" aria-hidden="true"></div>
-    <nav id="tabs-top" class="tabs-top" aria-label="Quick tabs"></nav>
-    <nav id="tabs-side" class="tabs-side" aria-label="Page tabs"></nav>
-    <nav id="tabs-month" class="tabs-month" aria-label="Month tabs"></nav>
+    <nav id="tabs-top" class="tabs-top" data-t-label="Quick tabs" aria-label="Quick tabs"></nav>
+    <nav id="tabs-side" class="tabs-side" data-t-label="Page tabs" aria-label="Page tabs"></nav>
+    <nav id="tabs-month" class="tabs-month" data-t-label="Month tabs" aria-label="Month tabs"></nav>
     <div class="frame"><div class="stitch"><main id="page" class="sheet" tabindex="-1"></main></div></div>
   </div>
 </div>
 <div id="fab"></div>
 <div class="bottombar">
-  <a id="bottom-home" href="#/menu">Menu</a>
-  <nav id="bottom-months" aria-label="Months"></nav>
-  <button id="open-drawer" type="button">Pages</button>
+  <a id="bottom-home" href="#/menu"><span data-t="Menu">Menu</span></a>
+  <nav id="bottom-months" data-t-label="Months" aria-label="Months"></nav>
+  <button id="open-drawer" type="button"><span data-t="Pages">Pages</span></button>
 </div>
 <div id="toast" role="status" hidden></div>
 <noscript><p style="padding:2rem">Sunny Planner needs JavaScript to run.</p></noscript>
 <script src="js/lettering.js"></script>
 <script src="js/util.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/store.js"></script>
 <script src="js/pages-planning.js"></script>
 <script src="js/pages-journal.js"></script>

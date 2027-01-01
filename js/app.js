@@ -23,6 +23,7 @@
     document.body.dataset.edition = S.layout.edition;
     document.body.classList.toggle('compact', S.layout.compact);
     $('print-size').textContent = `@page { size: A4 ${S.layout.edition}; margin: 8mm; }`;
+    S.translateShell();
     drawToolbar();
   };
 
@@ -48,7 +49,7 @@
     document.body.style.setProperty('--frame', tone);
     main.replaceChildren(...[page.render(param)].flat().filter(Boolean));
     S.growAll(main);
-    document.title = (page.label ? page.label(param) : page.name) + ' | Sunny Planner 2027';
+    document.title = S.t(page.label ? page.label(param) : page.name) + ' | Sunny Planner 2027';
     // The + button sits outside the page so it stays in reach while a long list scrolls.
     $('fab').replaceChildren(...(page.add ? [S.btn(page.add[0], page.add[1], { icon: 'plus', class: 'fab' })] : []));
     document.body.classList.toggle('has-fab', !!page.add);
@@ -143,7 +144,7 @@
   /* ---------- profile: kept in this browser with the rest of the planner, there is no sign-in ---------- */
   S.avatar = function () {
     const me = S.state.profile, src = S.safeImage(me.img), first = [...me.name.trim()][0];
-    const plain = () => (first ? h('span', { class: 'initial' }, first.toUpperCase()) : S.icon('user'));
+    const plain = () => (first ? h('span', { class: 'initial' }, S.raw(first.toUpperCase())) : S.icon('user'));
     const img = src ? h('img', { src, alt: '' }) : null;
     if (img) img.addEventListener('error', () => img.replaceWith(plain()));
     return h('span', { class: 'avatar', 'aria-hidden': 'true' }, img || plain());
@@ -175,7 +176,8 @@
     let used = 0;
     try { used = new Blob([localStorage.getItem('sunny-planner-2027') || '']).size; } catch (e) { /* storage blocked */ }
     const dlg = S.dialog('Settings and backup', [
-      h('section', null, h('h3', null, 'Help'), h('div', { class: 'button-row' }, S.btn(S.lang() === 'id' ? 'Mulai tur penggunaan' : 'Take the guided tour', () => { dlg.close(); setTimeout(S.startTour); }, { icon: 'help' }), S.langPick(() => { dlg.close(); S.render(true); openSettings(); }))),
+      h('section', null, h('h3', null, 'Language'), S.langPick(() => { dlg.close(); openSettings(); }), h('p', { class: 'hint' }, 'The menus and buttons change. What you wrote stays as it is.')),
+      h('section', null, h('h3', null, 'Help'), h('div', { class: 'button-row' }, S.btn(S.lang() === 'id' ? 'Mulai tur penggunaan' : 'Take the guided tour', () => { dlg.close(); setTimeout(S.startTour); }, { icon: 'help' }))),
       h('section', null, h('h3', null, 'Edition'), editionList()),
       h('section', null, h('h3', null, 'Text size'), scaler()),
       h('section', null, h('h3', null, 'Numbers and currency'), S.select([['plain', 'Plain: 1,234.50'], ['USD', 'Dollar: $1,234.50'], ['IDR', 'Indonesian rupiah: Rp 1.234,50']], S.state.settings.currency, (v) => { S.state.settings.currency = v; S.save(); S.render(true); }, 'Numbers and currency')),

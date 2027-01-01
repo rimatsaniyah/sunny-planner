@@ -12,15 +12,16 @@
       else if (k === 'style') for (const [p, x] of Object.entries(v)) el.style.setProperty(p, x);
       else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
       else if (k === 'value' || k === 'checked' || k === 'disabled') el[k] = v;
-      else el.setAttribute(k, v === true ? '' : v);
+      else el.setAttribute(k, v === true ? '' : LABELS.has(k) ? S.t(v) : v);
     }
     append(el, kids);
     return el;
   };
+  const LABELS = new Set(['aria-label', 'placeholder', 'title']);
   function append(el, kids) {
     for (const k of kids.flat(Infinity)) {
       if (k == null || k === false) continue;
-      el.append(k);
+      el.append(typeof k === 'string' ? S.t(k) : k);
     }
   }
   const h = S.h;
@@ -116,7 +117,10 @@
 
   /* ---------- hand-lettered headings ---------- */
   S.lettering = function (key, text, variant) {
-    const L = (window.SUNNY_LETTERING || {})[key];
+    text = S.t(text);
+    // The PDF lettering is English. Months are numbered keys: they all switch together, so the style does not change from month to month.
+    const english = S.lang() === 'en' || key === 'sunny' || key === '2027' || key === 'playlist';
+    const L = english && (window.SUNNY_LETTERING || {})[key];
     if (!L) return h('span', { class: `script script-${variant || 'shadow'}` }, text);
     const [vh, w, d] = L;
     const u = 1000 / w; // path units per width unit, keeps outline weight equal between words
@@ -137,8 +141,6 @@
 
   /* ---------- dates (all local, planner year only) ---------- */
   S.YEAR = 2027;
-  S.MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  S.DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const p2 = (n) => String(n).padStart(2, '0');
   S.iso = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
   S.fromIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -276,8 +278,14 @@
   S.iconBtn = (icon, aria, onclick, cls, disabled) => h('button', { type: 'button', class: 'icon-btn ' + (cls || ''), 'aria-label': aria, title: aria, onclick, disabled }, S.icon(icon));
   /* Icon with its name underneath, so nobody has to guess what it does. */
   S.toolBtn = (icon, caption, aria, onclick, cls, disabled) => h('button', { type: 'button', class: 'tool ' + (cls || ''), 'aria-label': aria, title: aria, onclick, disabled }, h('span', { class: 'disc' }, typeof icon === 'string' ? S.icon(icon) : icon), h('small', null, caption));
+  // "Portrait Edition" drops the word Edition when space is short; Indonesian puts that word first.
+  const segmentText = (t) => {
+    if (!t.endsWith(' Edition')) return t;
+    const name = t.replace(' Edition', '');
+    return S.lang() === 'id' ? [h('span', { class: 'ed' }, 'Edisi '), name] : [name, h('span', { class: 'ed' }, ' Edition')];
+  };
   S.segments = (items, value, onpick, label) => h('div', { class: 'segments', role: 'group', 'aria-label': label },
-    items.map(([v, t, icon]) => h('button', { type: 'button', 'aria-pressed': String(v === value), 'aria-label': icon ? t : null, title: icon ? t : null, onclick: () => onpick(v) }, icon ? S.icon(icon) : null, h('span', null, t.split(' Edition')[0], t.endsWith(' Edition') ? h('span', { class: 'ed' }, ' Edition') : null))));
+    items.map(([v, t, icon]) => h('button', { type: 'button', 'aria-pressed': String(v === value), 'aria-label': icon ? t : null, title: icon ? t : null, onclick: () => onpick(v) }, icon ? S.icon(icon) : null, h('span', null, segmentText(t)))));
 
   /* ---------- toasts and dialogs ---------- */
   let toastTimer;
@@ -343,7 +351,7 @@
       const img = src ? h('img', { src, alt: '' }) : null;
       if (img) img.addEventListener('error', () => { img.replaceWith(S.icon('image')); });
       btn.replaceChildren(img || S.icon('image'));
-      btn.setAttribute('aria-label', `${src ? 'Change' : 'Add'} image: ${o.label}`);
+      btn.setAttribute('aria-label', S.t(`${src ? 'Change' : 'Add'} image: ${o.label}`));
     }
     function set(v) { obj.img = v; draw(); changed(o); }
     function open() {

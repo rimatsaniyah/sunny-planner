@@ -106,6 +106,9 @@
 .pill textarea:focus { background: none; }
 .pill-third { padding: .1rem .5rem; }
 .prio { width: 100%; border: 0; background: none; min-height: 2.1rem; font-weight: 600; font-size: .85rem; }
+:lang(id) .prio { font-size: .74rem; }
+.compact .controls .segments:lang(id) button { padding-inline: .45rem; }
+.month-side .segments:lang(id) button { padding-inline: .45rem; }
 .prio[data-p=""] { color: #483a00a6; }
 .pill:has(.prio[data-p="high"]) { background: #eebc9c; }
 .pill:has(.prio[data-p="medium"]) { background: #f3d694; }
