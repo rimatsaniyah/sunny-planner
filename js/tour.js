@@ -16,16 +16,16 @@
         id: ['Selamat datang!', 'Tur ini sekitar satu menit. Kamu akan melihat fungsi tiap tombol. Catatanmu tidak akan berubah.'],
         en: ['Welcome!', 'This takes about a minute and shows what each button does. Nothing in your planner will change.'] },
       { route: 'menu', at: ['#page .taped'],
-        id: ['Main Menu', 'Ketuk salah satu kartu untuk membuka halamannya.'],
+        id: ['Menu Utama', 'Ketuk salah satu kartu untuk membuka halamannya.'],
         en: ['Main Menu', 'Tap any card to open that page.'] },
       { route: 'menu', at: ['#tabs-top'],
-        id: ['Tab cepat', 'Calendar: kalender 2027. Favorites: halaman yang kamu tandai bintang. Notes: catatan. To-Do: daftar tugas.'],
+        id: ['Tab cepat', 'Kalender: semua tanggal 2027. Favorit: halaman yang kamu tandai bintang. Catatan: catatan bebas. Tugas: daftar tugas.'],
         en: ['Quick tabs', 'Calendar: all of 2027. Favorites: pages you starred. Notes: your notes. To-Do: your task list.'] },
       { route: 'menu', at: ['#bottom-months', '#tabs-month'],
         id: ['Tab bulan', (phone ? 'Geser ke samping, lalu ketuk' : 'Klik') + ' JAN sampai DEC untuk membuka kalender bulan itu.'],
         en: ['Month tabs', (phone ? 'Swipe sideways, then tap' : 'Click') + ' JAN to DEC to open that month.'] },
       { route: 'menu', at: ['#open-drawer', '#tabs-side'],
-        id: phone ? ['Semua halaman', 'Pages membuka daftar semua halaman, lengkap dengan ikonnya.'] : ['Tab halaman', 'Halaman yang sering dipakai ada di sini. Sisanya ada di Main Menu.'],
+        id: phone ? ['Semua halaman', 'Halaman membuka daftar semua halaman, lengkap dengan ikonnya.'] : ['Tab halaman', 'Halaman yang sering dipakai ada di sini. Sisanya ada di Menu Utama.'],
         en: phone ? ['Every page', 'Pages opens the full list, with an icon for each page.'] : ['Page tabs', 'Pages you will use often are here. The rest are in the Main Menu.'] },
       { route: 'month/1', at: ['#page .cal-day:not(.out)'],
         id: ['Tambah acara', 'Ketuk tanggal untuk menulis acara dan catatan hari itu.'],
@@ -33,32 +33,29 @@
       { route: 'todo', at: ['#page .pill-row'],
         id: ['Menulis', 'Ketuk baris kosong lalu ketik. Semua tersimpan otomatis di browser ini. Lingkaran di kiri untuk menandai selesai.'],
         en: ['Writing', 'Tap an empty line and type. Everything is saved automatically in this browser. The circle on the left marks it done.'] },
-      { route: 'notes', at: ['#fab .btn'],
-        id: ['Tombol +', 'Membuat catatan baru. Di To-Do List, tombol yang sama menambah tugas.'],
-        en: ['The + button', 'Starts a new note. On the To-Do List, the same button adds a task.'] },
+      { route: 'notes', at: ['.add-note'],
+        id: ['Tombol +', 'Membuat catatan baru. Di Daftar Tugas, tombol + di bawah menambah tugas.'],
+        en: ['The + button', 'Starts a new note. On the To-Do List, the + button at the bottom adds a task.'] },
       { route: 'notes', at: ['#page .all-notes'],
-        id: ['Semua catatan', 'All notes berisi daftar semua catatan yang pernah kamu tulis. Bisa dicari dan dibuka lagi.'],
+        id: ['Semua catatan', 'Di sini ada daftar semua catatan yang pernah kamu tulis. Bisa dicari dan dibuka lagi.'],
         en: ['All notes', 'A list of every note you have written, ready to search and open again.'] },
       { route: 'todo', at: ['#to-cover'],
-        id: ['Cover', 'Kembali ke halaman sampul.'],
+        id: ['Sampul', 'Kembali ke halaman sampul.'],
         en: ['Cover', 'Goes back to the front cover.'] },
       { route: 'todo', at: ['#tools .view-tool', '#tools .segments'],
-        id: ['Tampilan', 'Pilih bentuk planner. Portrait: buku dengan ring di atas. Landscape: buku melebar. Auto: mengikuti ukuran layar. Isinya tetap sama.'],
+        id: ['Tampilan', 'Pilih bentuk planner. Portrait: buku dengan ring di atas. Landscape: buku melebar. Otomatis: mengikuti ukuran layar. Isinya tetap sama.'],
         en: ['View', 'Choose how the planner looks. Portrait: rings on top. Landscape: a wide book. Auto: follows your screen. Your writing stays the same.'] },
       { route: 'todo', at: ['#tools .fave'],
-        id: ['Favorite', 'Ketuk bintang ini untuk menyimpan halaman yang sedang dibuka ke tab Favorites.'],
+        id: ['Favorit', 'Ketuk bintang ini untuk menyimpan halaman yang sedang dibuka ke tab Favorit.'],
         en: ['Favorite', 'Tap this star to add the page you are on to the Favorites tab.'] },
       { route: 'todo', at: ['#tools .me'],
-        id: ['Profile', 'Isi nama dan fotomu. Keduanya tampil di sampul.'],
+        id: ['Profil', 'Isi nama dan fotomu. Keduanya tampil di sampul.'],
         en: ['Profile', 'Add your name and photo. Both appear on the cover.'] },
       { route: 'todo', at: ['#tools .gear'],
-        id: ['Settings', 'Atur ukuran teks dan mata uang, serta simpan backup. Lakukan backup sesekali karena data hanya ada di browser ini. Tur ini juga bisa diulang dari sini.'],
-        en: ['Settings', 'Change text size and currency, and save a backup. Back up now and then, because your data is only in this browser. You can also replay this tour here.'] }
+        id: ['Setelan', 'Atur bahasa, ukuran teks, dan mata uang, serta simpan backup. Lakukan backup sesekali karena data hanya ada di browser ini. Tur ini juga bisa diulang dari sini.'],
+        en: ['Settings', 'Change the language, text size and currency, and save a backup. Back up now and then, because your data is only in this browser. You can also replay this tour here.'] }
     ];
   };
-
-  S.lang = () => S.state.settings.lang || (/^(id|ms|jv|su)\b/i.test(navigator.language || '') ? 'id' : 'en');
-  S.langPick = (after) => S.segments([['id', 'Indonesia'], ['en', 'English']], S.lang(), (v) => { S.state.settings.lang = v; S.save(); after(); }, 'Bahasa / Language');
 
   S.startTour = function () {
     if (document.querySelector('dialog.tour')) return;
@@ -141,7 +138,7 @@
       const id = S.lang() === 'id';
       body.lang = S.lang();
       body.replaceChildren(S.langPick(draw), h('h3', null, id ? 'Baru di sini?' : 'New here?'),
-        h('p', null, id ? 'Ikuti tur singkat untuk mengenal tiap tombol. Bisa diulang kapan saja dari Settings.' : 'Take a short tour of what each button does. You can replay it any time from Settings.'),
+        h('p', null, id ? 'Ikuti tur singkat untuk mengenal tiap tombol. Bisa diulang kapan saja dari Setelan.' : 'Take a short tour of what each button does. You can replay it any time from Settings.'),
         h('div', { class: 'button-row' }, S.btn(id ? 'Mulai tur' : 'Start tour', () => { start = true; dlg.close(); }), S.btn(id ? 'Nanti saja' : 'Not now', () => dlg.close(), { class: 'quiet' })));
     };
     draw();

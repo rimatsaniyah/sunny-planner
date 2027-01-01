@@ -43,8 +43,9 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies, no account, no s
 
 ### Utilities
 
+- Interface in Indonesian or English, chosen in **Settings > Language**. It starts in the browser's language; what you write is never translated
 - Guided tour of the real buttons, in Indonesian or English. It is offered once and can be replayed from the cover, the page list or Settings
-- A **+** button that stays in reach on Notes, Cornell Notes, Blank Page, All Notes, To-Do List and Explore
+- A **+** button for a new note next to the paper choices on the note pages, and one that stays in reach on To-Do List and Explore
 - Every toolbar button and quick tab shows its name under the icon
 - Autosave, with the save state shown in the toolbar (on phones, only when a save fails)
 - JSON backup and restore
@@ -122,6 +123,7 @@ css/
 js/
   lettering.js           script headings as vector shapes
   util.js                shared controls, dates, money, images
+  i18n.js                Indonesian translations, month and day names
   store.js               schema, saving, migrations, backup
   pages-planning.js      menu, calendars, to-do, daily, weekly, shopping, finances, overview
   pages-journal.js       trackers, challenge, gratitude, books, movies, cast, playlist, notes
@@ -134,6 +136,8 @@ assets/
 ```
 
 To swap artwork, replace a file in `assets/art/` with one of the same name. If a file is missing, an SVG or CSS version takes its place. See [assets/README.md](assets/README.md).
+
+To change or add a translation, edit the list in `js/i18n.js`: the English label is the key. Headings use the original PDF lettering in English and a matching script font in Indonesian.
 
 After changing files on a live site, raise the cache name at the top of `sw.js` to clear old offline copies.
 

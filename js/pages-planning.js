@@ -21,7 +21,7 @@
     name: 'Cover', keys: [], bare: true,
     render: () => h('section', { class: 'cover' },
       h('div', { class: 'cover-center' }, h('span', { class: 'cover-rule' }), h('h1', null, 'Planner of 2027'),
-        h('button', { type: 'button', class: 'cover-owner', onclick: () => S.openProfile() }, S.state.profile.img ? S.avatar() : null, h('span', null, S.state.profile.name.trim() || 'Add your name')),
+        h('button', { type: 'button', class: 'cover-owner', onclick: () => S.openProfile() }, S.state.profile.img ? S.avatar() : null, h('span', null, S.state.profile.name.trim() ? S.raw(S.state.profile.name.trim()) : 'Add your name')),
         h('div', { class: 'button-row cover-buttons' }, S.btn('Open planner', () => go('menu'), { class: 'cover-open' }), S.btn(S.lang() === 'id' ? 'Cara pakai' : 'How to use', () => S.startTour(), { class: 'cover-open', icon: 'help' }))),
       S.footer())
   };
@@ -83,7 +83,7 @@
       actions: [S.btn('Open Daily Routine', () => { next = 'daily/' + iso; dlg.close(); }, { class: 'quiet' }), S.btn('Done', () => dlg.close())]
     });
   };
-  const dayLabel = (iso) => { const n = eventsOf(iso).length; return S.longDate(iso) + (n ? `, ${n} event${n > 1 ? 's' : ''}` : hasDay(iso) ? ', has notes' : ''); };
+  const dayLabel = (iso) => { const n = eventsOf(iso).length; const extra = n ? `${n} event${n > 1 ? 's' : ''}` : hasDay(iso) ? 'has notes' : ''; return S.longDate(iso) + (extra && ', ' + S.t(extra)); };
 
   /* ---------- year calendar ---------- */
   P.year = {
@@ -93,7 +93,7 @@
       return [h('header', { class: 'torn-head' }, S.art('daisy-cluster', 'corner-l'), S.title('2027', '2027 Year Calendar'), S.art('daisy-big', 'corner-r')),
         h('div', { class: 'year-grid' }, S.MONTHS.map((name, m) => h('section', { class: 'mini-month' },
           h('h2', null, h('a', { href: `#/month/${m + 1}` }, name)),
-          h('div', { class: 'mini-days' }, 'SMTWTFS'.split('').map((d) => h('span', { class: 'dow', 'aria-hidden': 'true' }, d)),
+          h('div', { class: 'mini-days' }, S.DAYS.map((d) => h('span', { class: 'dow', 'aria-hidden': 'true' }, d[0])),
             Array.from({ length: S.daysIn(m) }, (_, i) => {
               const d = new Date(S.YEAR, m, i + 1), iso = S.iso(d);
               return h('button', {
@@ -121,11 +121,11 @@
         const cls = ['cal-day', out ? 'out' : '', d.getDay() % 6 ? '' : 'weekend', iso === today ? 'today' : '', hasDay(iso) ? 'marked' : ''].join(' ');
         return h('button', { type: 'button', class: cls, disabled: !S.inYear(iso), 'aria-label': dayLabel(iso), onclick: () => S.openDay(iso) },
           h('span', { class: 'num' }, String(d.getDate())),
-          h('span', { class: 'chips' }, ev.slice(0, 3).map((e) => h('span', { class: 'chip' + (e.done ? ' done' : '') }, e.text)), ev.length > 3 ? h('span', { class: 'more' }, `+${ev.length - 3} more`) : null,
-            !ev.length && S.state.days[iso] && S.state.days[iso].note ? h('span', { class: 'chip note' }, S.state.days[iso].note) : null));
+          h('span', { class: 'chips' }, ev.slice(0, 3).map((e) => h('span', { class: 'chip' + (e.done ? ' done' : '') }, S.raw(e.text))), ev.length > 3 ? h('span', { class: 'more' }, `+${ev.length - 3} more`) : null,
+            !ev.length && S.state.days[iso] && S.state.days[iso].note ? h('span', { class: 'chip note' }, S.raw(S.state.days[iso].note)) : null));
       });
       const calendar = h('div', { class: 'calendar' }, h('div', { class: 'cal-inner' },
-        S.DAYS.map((d) => h('div', { class: 'cal-dow' + (d[0] === 'S' ? ' weekend' : ''), 'aria-hidden': 'true' }, h('span', { class: 'long' }, d), h('span', { class: 'mid' }, d.slice(0, 3)))), cells));
+        S.DAYS.map((d, i) => h('div', { class: 'cal-dow' + (i % 6 ? '' : ' weekend'), 'aria-hidden': 'true' }, h('span', { class: 'long' }, d), h('span', { class: 'mid' }, d.slice(0, 3)))), cells));
       const boxes = {
         notes: ['Notes', () => S.area(data, 'notes', { label: 'Month notes', rows: 4 })],
         todo: ['To Do', () => checkRows(data.todo, 'To do')],
@@ -164,7 +164,7 @@
       const list = S.state[cfg.key] = S.state[cfg.key].filter((x) => x.text.trim() || x.done);
       const shown = list.filter((x) => (v.show === 'all' || (v.show === 'done') === x.done) && (v.prio === 'any' || x.priority === v.prio));
       const count = h('span', { class: 'count' });
-      const recount = () => { const real = list.filter((x) => x.text.trim()); count.textContent = `${real.filter((x) => x.done).length} of ${real.length} done`; };
+      const recount = () => { const real = list.filter((x) => x.text.trim()); count.textContent = S.t(`${real.filter((x) => x.done).length} of ${real.length} done`); };
       recount();
       const rows = h('div', { class: 'pill-rows ' + cfg.key, 'data-lines': true });
       const addRow = (item, join) => {
@@ -227,7 +227,7 @@
             const x = S.iso(S.addDays(sunday, i));
             return h('button', { type: 'button', 'aria-pressed': String(i === d.getDay()), 'aria-label': name, disabled: !S.inYear(x), onclick: () => go('daily/' + x) }, name[0]);
           })),
-          events.length ? h('ul', { class: 'today-events' }, events.map((e) => h('li', { class: e.done ? 'done' : '' }, e.time ? h('b', null, e.time + ' ') : null, e.text))) : null),
+          events.length ? h('ul', { class: 'today-events' }, events.map((e) => h('li', { class: e.done ? 'done' : '' }, e.time ? h('b', null, e.time + ' ') : null, S.raw(e.text)))) : null),
         h('section', { class: 'dr-hours', 'aria-label': 'Schedule', 'data-lines': true }, Array.from({ length: 24 }, (_, i) => {
           const k = String(i + 1).padStart(2, '0');
           if (!(k in day.hours)) day.hours[k] = '';

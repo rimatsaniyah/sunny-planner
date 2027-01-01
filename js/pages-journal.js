@@ -89,7 +89,7 @@
     name: 'Challenge', menu: 'Challenge !', keys: ['challenge'], tone: '#ab7334',
     render() {
       const C = S.state.challenge, count = h('span', { class: 'count' });
-      const recount = () => { count.textContent = `${C.tiles.filter((t) => t.c).length} of ${C.tiles.length} done`; };
+      const recount = () => { count.textContent = S.t(`${C.tiles.filter((t) => t.c).length} of ${C.tiles.length} done`); };
       recount();
       const brush = () => S.view.brush || 1;
       const palette = h('div', { class: 'palette', role: 'radiogroup', 'aria-label': 'Tile color' });
@@ -98,7 +98,7 @@
       const tile = (t, i) => {
         const btn = h('button', { type: 'button', class: 'tile-check', onclick: () => { t.c = t.c === brush() ? 0 : brush(); draw(); recount(); S.save(); } }, h('span', null, String(i + 1)), S.icon('check'));
         const el = h('div', { class: 'tile' }, btn, S.line(t, 't', { label: `Tile ${i + 1} text` }));
-        const draw = () => { el.classList.toggle('on', !!t.c); el.style.setProperty('--c', t.c ? TILE_COLORS[t.c - 1][1] : 'transparent'); btn.setAttribute('aria-label', `Tile ${i + 1}, ${t.c ? 'done' : 'not done'}`); btn.setAttribute('aria-pressed', String(!!t.c)); };
+        const draw = () => { el.classList.toggle('on', !!t.c); el.style.setProperty('--c', t.c ? TILE_COLORS[t.c - 1][1] : 'transparent'); btn.setAttribute('aria-label', S.t(`Tile ${i + 1}, ${t.c ? 'done' : 'not done'}`)); btn.setAttribute('aria-pressed', String(!!t.c)); };
         draw();
         return el;
       };
@@ -163,10 +163,10 @@
       const shelf = S.svg('svg', { viewBox: '-6 -6 1759 2899', class: 'shelf', role: 'group', 'aria-label': 'Bookshelf' });
       const spines = S.svg('g', { class: 'spines' });
       SLOTS.forEach((q, i) => {
-        const b = bySlot.get(i), label = b ? `${b.title || 'Untitled book'}, ${b.status}` : `Empty spot ${i + 1}, add a book`;
+        const b = bySlot.get(i), label = b ? `${b.title || S.t('Untitled book')}, ${S.t(b.status)}` : S.t(`Empty spot ${i + 1}, add a book`);
         const open = () => (b ? bookDialog(b) : addBook(i));
         const poly = S.svg('polygon', { points: q.join(' '), fill: b ? SPINES[b.color] : '#fffdf6', 'fill-opacity': b ? (b.status === 'finished' ? 1 : b.status === 'reading' ? 0.6 : 0.28) : 0, tabindex: b || i === freeSlot() ? '0' : '-1', role: 'button', 'aria-label': label, class: b ? 'filled' : '', onclick: open, onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } } });
-        poly.append(S.svg('title', {}, b ? b.title || 'Untitled book' : 'Add a book'));
+        poly.append(S.svg('title', {}, b && b.title ? S.raw(b.title) : b ? 'Untitled book' : 'Add a book'));
         spines.append(poly);
       });
       const art = S.svg('image', { href: 'assets/art/bookshelf.webp', x: 0, y: 0, width: 1747, height: 2887, class: 'shelf-art' });
@@ -177,7 +177,7 @@
       return [S.head('books'), h('div', { class: 'books' }, h('div', { class: 'shelf-wrap' }, shelf),
         h('section', { class: 'log' }, h('div', { class: 'controls' }, S.btn('Add book', () => addBook(freeSlot()), { icon: 'plus' }), h('span', { class: 'count' }, `${read.length} finished, ${pagesRead.toLocaleString(S.state.settings.currency === 'IDR' ? 'id-ID' : 'en-US')} pages read`)),
           books.length ? h('ul', { class: 'log-list' }, books.map((b) => h('li', null, h('button', { type: 'button', onclick: () => bookDialog(b) }, h('i', { style: { background: SPINES[b.color] } }),
-            h('span', { class: 'log-title' }, b.title || 'Untitled book', h('small', null, [b.author, b.category, b.pages != null ? `${b.pages} pages` : ''].filter(Boolean).join(' - '))),
+            h('span', { class: 'log-title' }, b.title ? S.raw(b.title) : 'Untitled book', h('small', null, S.raw([b.author, b.category, b.pages != null ? S.t(`${b.pages} pages`) : ''].filter(Boolean).join(' - ')))),
             h('span', { class: 'log-status' }, STATUS.find((s) => s[0] === b.status)[1], h('small', null, '\u2605'.repeat(b.rating) + '\u2606'.repeat(5 - b.rating)))))))
             : h('p', { class: 'hint' }, 'Tap any blank book on the shelf to add one. Its spine colors in as you go: pale for to read, half for reading, full when finished.'))), S.footer()];
     }
@@ -214,7 +214,7 @@
     name: 'Favorite Cast', keys: ['cast'], tone: '#edc366', sticker: true, title: 'Favorite Cast',
     render: () => [S.head('cast'), h('div', { class: 'cast' }, S.state.cast.map((c) => h('article', { class: 'polaroid' }, S.imageSlot(c, { label: c.label || 'Cast photo' }),
       S.line(c, 'label', { label: 'Category', class: 'hand' }), S.line(c, 'name', { label: 'Who', placeholder: 'Who?', class: 'who' }), del('Card deleted.', 'cast', c)))),
-    h('div', { class: 'controls bottom' }, S.btn('Add card', () => { S.state.cast.push(S.make('cast', { label: 'New category' })); S.save(); S.render(true); }, { icon: 'plus' })), S.footer()]
+    h('div', { class: 'controls bottom' }, S.btn('Add card', () => { S.state.cast.push(S.make('cast', { label: S.t('New category') })); S.save(); S.render(true); }, { icon: 'plus' })), S.footer()]
   };
 
   /* ---------- playlist ---------- */
@@ -263,7 +263,7 @@
   const KINDS = { notes: ['note', 'Notes', 'note'], cornell: ['cornell', 'Cornell', 'cornell'], blank: ['blank', 'Blank Page', 'page'] };
   const textOf = (n) => [n.title, n.topic, n.body, n.ideas, n.notes, n.summary].filter((x) => x && x.trim());
   const written = () => Object.keys(KINDS).flatMap((key) => S.state[key].map((n, i) => ({ key, n, i, text: textOf(n) }))).filter((x) => x.text.length);
-  const allLabel = () => `All notes (${written().length})`;
+  const allLabel = () => S.t(`All notes (${written().length})`);
   const stamp = (n) => () => { n.at = new Date().toISOString(); document.querySelector('.all-notes').lastChild.textContent = allLabel(); };
   // An untouched page is reused, so tapping + twice does not pile up empty pages.
   const addPage = (key) => () => {
@@ -275,24 +275,30 @@
     window.scrollTo(0, 0);
     document.querySelector('#page :is(.note-title, .writing)').focus({ preventScroll: true });
   };
+  // Sits right after the paper choices. Phones show the short word so the row stays on one line.
+  const addBtn = (key) => {
+    const text = key === 'notes' ? 'New note' : 'New page', b = S.btn(S.layout.compact && key !== 'cornell' ? 'New' : text, addPage(key), { icon: 'plus', class: 'add-note' });
+    b.setAttribute('aria-label', S.t(text));
+    return b;
+  };
   function pager(key, view) {
     const list = S.state[key];
     if (!list.length) list.push(S.make(KINDS[key][0]));
     const at = Math.min(S.view[key] || 0, list.length - 1), show = (i) => { S.view[key] = i; S.render(true); };
     const bar = h('div', { class: 'controls' }, S.iconBtn('prev', 'Previous page', () => show(at - 1), '', at === 0), h('span', { class: 'count' }, `Page ${at + 1} of ${list.length}`), S.iconBtn('next', 'Next page', () => show(at + 1), '', at === list.length - 1),
-      S.btn(allLabel(), () => S.go('notelist'), { class: 'quiet all-notes', icon: 'stack' }), list.length > 1 ? S.btn('Delete page', () => S.undoable('Page deleted.', () => S.removeFrom(S.state[key], list[at])), { class: 'quiet' }) : null, view && view(list[at]));
+      S.btn(allLabel(), () => S.go('notelist'), { class: 'quiet all-notes', icon: 'stack' }), list.length > 1 ? S.btn('Delete page', () => S.undoable('Page deleted.', () => S.removeFrom(S.state[key], list[at])), { class: 'quiet' }) : null, h('div', { class: 'paper-row' }, view && view(list[at]), addBtn(key)));
     return [list[at], bar];
   }
   const paperPick = (n) => S.segments([['lined', 'Lined'], ['grid', 'Grid'], ['dots', 'Dots'], ['blank', 'Blank']], n.paper, (p) => { n.paper = p; S.save(); S.render(true); }, 'Paper');
   P.notes = {
-    name: 'Notes', keys: ['notes'], tone: '#c8931d', sticker: true, title: 'Notes!', add: ['New note', addPage('notes')],
+    name: 'Notes', keys: ['notes'], tone: '#c8931d', sticker: true, title: 'Notes!',
     render() {
       const [n, bar] = pager('notes', paperPick), on = stamp(n);
       return [S.head('notes'), bar, h('div', { class: 'pad' }, h('div', { class: 'pad-inner paper-' + n.paper }, S.input(n, 'title', { label: 'Note title', placeholder: 'Title', class: 'note-title', on }), S.area(n, 'body', { label: 'Note', rows: 22, class: 'writing', on }))), S.footer()];
     }
   };
   P.cornell = {
-    name: 'Cornell Notes', keys: ['cornell'], tone: '#c8931d', sticker: true, title: 'Cornell Notes', add: ['New page', addPage('cornell')],
+    name: 'Cornell Notes', keys: ['cornell'], tone: '#c8931d', sticker: true, title: 'Cornell Notes',
     render() {
       const [n, bar] = pager('cornell'), on = stamp(n);
       const part = (k, t, rows) => h('label', { class: 'co-' + k }, h('span', null, t), S.area(n, k, { label: t, rows, class: 'writing', on }));
@@ -300,7 +306,7 @@
     }
   };
   P.blank = {
-    name: 'Blank Page', keys: ['blank'], tone: '#cebf9f', sticker: true, title: 'Blank Page', add: ['New page', addPage('blank')],
+    name: 'Blank Page', keys: ['blank'], tone: '#cebf9f', sticker: true, title: 'Blank Page',
     render() {
       const [n, bar] = pager('blank', paperPick);
       return [S.head('blank'), bar, h('div', { class: 'blank-page paper-' + n.paper }, S.area(n, 'body', { label: 'Blank page', rows: 26, class: 'writing', placeholder: 'Write anything...', on: stamp(n) })), S.footer()];
@@ -310,7 +316,6 @@
   /* ---------- all notes: everything written on the three pages above, newest first ---------- */
   P.notelist = {
     name: 'All Notes', keys: [], tone: '#c8931d',
-    add: ['New note', () => { S.go('notes'); window.addEventListener('hashchange', () => P.notes.add[1](), { once: true }); }],
     render() {
       const v = (S.view.notelist = S.view.notelist || { q: '', kind: 'all' });
       const all = written().sort((a, b) => b.n.at.localeCompare(a.n.at) || b.i - a.i);
@@ -320,20 +325,21 @@
         const [first, ...rest] = text, head = first.trim().split('\n')[0];
         const more = [first.trim().slice(head.length), ...rest].join(' ').replace(/\s+/g, ' ').trim();
         return h('article', { class: 'note-card' },
-          h('button', { type: 'button', class: 'note-open', onclick: () => { S.view[key] = i; S.go(key); } }, h('strong', null, head.slice(0, 120)), more ? h('span', { class: 'snip' }, more.slice(0, 220)) : null,
+          h('button', { type: 'button', class: 'note-open', onclick: () => { S.view[key] = i; S.go(key); } }, h('strong', null, S.raw(head.slice(0, 120))), more ? h('span', { class: 'snip' }, S.raw(more.slice(0, 220))) : null,
             h('span', { class: 'note-meta' }, S.icon(KINDS[key][2]), KINDS[key][1], day(n.at) ? h('time', { datetime: n.at }, day(n.at)) : null)),
           S.iconBtn('x', `Delete ${head.slice(0, 40)}`, () => S.undoable('Note deleted.', () => S.removeFrom(S.state[key], n)), 'ghosty corner'));
       };
       const draw = () => {
         const q = v.q.trim().toLowerCase();
         const hits = all.filter((x) => (v.kind === 'all' || x.key === v.kind) && (!q || x.text.join('\n').toLowerCase().includes(q)));
-        count.textContent = `${hits.length} ${hits.length === 1 ? 'note' : 'notes'}`;
+        count.textContent = S.t(`${hits.length} ${hits.length === 1 ? 'note' : 'notes'}`);
         grid.replaceChildren(...(hits.length ? hits.map(card) : [h('p', { class: 'hint center' }, all.length ? 'No note matches.' : 'Nothing written yet. Tap New note to start.')]));
       };
       draw();
       return [S.title('notelist', 'All Notes'),
         h('div', { class: 'controls' }, h('input', { type: 'search', class: 'note-search', placeholder: 'Search notes...', 'aria-label': 'Search notes', value: v.q, oninput: (e) => { v.q = e.target.value; draw(); } }),
-          S.segments([['all', 'All'], ...Object.entries(KINDS).map(([k, x]) => [k, x[1].split(' ')[0]])], v.kind, (k) => { v.kind = k; S.render(true); }, 'Kind of note'), count),
+          S.segments([['all', 'All'], ...Object.entries(KINDS).map(([k, x]) => [k, x[1].split(' ')[0]])], v.kind, (k) => { v.kind = k; S.render(true); }, 'Kind of note'),
+          S.btn('New note', () => { S.go('notes'); window.addEventListener('hashchange', addPage('notes'), { once: true }); }, { icon: 'plus', class: 'add-note' }), count),
         grid, S.footer()];
     }
   };
