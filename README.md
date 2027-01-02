@@ -1,5 +1,7 @@
 # Sunny Planner 2027 (`@bysunny`)
 
+**English** | [Bahasa Indonesia](README.id.md)
+
 Interactive 2027 aesthetic planner web app inspired by the @bysunny Landscape and Portrait PDF editions. It is responsive across mobile and desktop, available in Indonesian and English, and saves everything offline in the browser with `localStorage`.
 
 Plain HTML, CSS and JavaScript: no build step, no dependencies, no account, no server.
@@ -10,14 +12,16 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies, no account, no s
 
 ## Contents
 
+- [Features](#features)
 - [Quick start](#quick-start)
 - [Two editions](#two-editions)
 - [On a phone](#on-a-phone)
 - [Planning pages](#planning-pages)
 - [Tracking pages](#tracking-pages)
-- [Books, movies and music](#books-movies-and-music)
-- [Notes](#notes)
+- [Books, movies and music pages](#books-movies-and-music-pages)
+- [Notes pages](#notes-pages)
 - [Language and settings](#language-and-settings)
+- [Questions](#questions)
 - [Run it locally](#run-it-locally)
 - [Deploy](#deploy)
 - [How your data is stored](#how-your-data-is-stored)
@@ -26,14 +30,58 @@ Plain HTML, CSS and JavaScript: no build step, no dependencies, no account, no s
 
 The screenshots use made-up sample data. A new planner starts empty.
 
+## Features
+
+| Group | Page | What it is for |
+| --- | --- | --- |
+| **Planning** | [Year Calendar](#year-calendar) | All 12 months of 2027 on one page |
+|  | [Monthly Calendar](#monthly-calendar) | A page for every month, with events on each day |
+|  | [To-Do List!](#to-do-list) | Tasks with a priority and a done state |
+|  | [Daily Routine!](#daily-routine) | A full page for each day of the year |
+|  | [Weekly Checklist](#weekly-checklist) | Checklists from Sunday to Saturday, week by week |
+|  | [Shopping Stuff!](#shopping-stuff) | Wishlists that add themselves up |
+|  | [Monthly Finances](#monthly-finances) | A budget for every month |
+|  | [Year Overview](#year-overview) | The whole year on 12 colored cards |
+| **Tracking** | [Habit Tracker!](#habit-tracker) | Habits by week or by month |
+|  | [Daily Tracker](#daily-tracker) | One thing, tracked all year |
+|  | [Challenge!](#challenge) | A grid of tiles to color in |
+|  | [Explore Something New!](#explore-something-new) | A list of new things to try |
+|  | [Gratitude Log](#gratitude-log) | Two lines for every day of the year |
+| **Books, movies and music** | [Book Tracker](#book-tracker) | A bookshelf that fills in as you read |
+|  | [Book Review](#book-review) | Review cards for the same books |
+|  | [Movie Tracker](#movie-tracker) | What you watched and how it was |
+|  | [Favorite Cast](#favorite-cast) | Photo cards for favorite characters |
+|  | [Playlist!](#playlist) | Your songs on small players |
+| **Notes** | [Notes!](#notes) | Notes with a title |
+|  | [Cornell Notes](#cornell-notes) | For studying and meetings |
+|  | [Blank Page](#blank-page) | Free writing on a full page |
+|  | [All Notes](#all-notes) | Everything you have written, in one list |
+
+**For the whole planner**
+
+- **Two editions**, Landscape and Portrait, that share the same data
+- **Phone, tablet and desktop** layouts
+- **Indonesian and English** interface
+- **Guided tour** that points at the real buttons
+- **Autosave** in your browser, with no account
+- **Backup and restore** with one file
+- **Undo** for most deletions, resets and restores
+- **Profile** with your name and photo on the cover
+- **Favorites** for the pages you use most
+- **Text size** from 90% to 115%
+- **Number formats**: plain, dollar and rupiah
+- **Your own pictures** for books, movies, cast and playlists
+- **Offline use** after the first visit
+- **Printing** from the browser, without the buttons and tabs
+
 ## Quick start
 
 1. Open the planner and tap **Open planner** on the cover.
 2. Choose a page from the Main Menu, the tabs, or **Pages** on a phone.
-3. Tap any line and type. Everything is saved automatically in your browser.
+3. Tap any line and type. Everything is saved automatically.
 4. Now and then, use **Settings > Export backup** to keep a copy.
 
-A guided tour points at the real buttons one by one. It is offered on the first visit, and **How to use** on the cover starts it again.
+The guided tour is offered on the first visit. **How to use** on the cover starts it again.
 
 <table>
 <tr>
@@ -46,21 +94,23 @@ A guided tour points at the real buttons one by one. It is offered on the first 
 </tr>
 </table>
 
+The buttons at the top of every page:
+
 | Button | What it does |
 | --- | --- |
-| Cover | Goes back to the front cover from any page |
+| Cover | Goes back to the front cover |
 | View | On phones, chooses Auto, Portrait or Landscape. Wider screens show the choices in the toolbar |
-| Favorite | Stars the open page, so it appears under the Favorites tab |
-| Profile | Your name, photo and a short text |
-| Settings | Language, tour, edition, text size, currency, backup and reset |
+| Favorite | Adds the open page to the Favorites tab, or removes it |
+| Profile | Your name, photo and a short text. Clicking them on the cover opens the same window |
+| Settings | Language, tour, edition, text size, number format, backup and reset |
 
 ## Two editions
 
-Both editions show the same data, so you can switch at any time without losing anything.
+Both editions show the same data, so switching never loses anything.
 
-- **Landscape Edition**: colored frames, page tabs on the left, `JAN`-`DEC` tabs on the right and wide multi-column spreads.
-- **Portrait Edition**: spiral rings, side tabs and sticker headings on a dotted desk.
-- **Auto**: picks Landscape on screens 1024px and wider, Portrait below that.
+- **Landscape Edition**: colored frames, page tabs on the left, `JAN`-`DEC` tabs on the right and wide multi-column spreads
+- **Portrait Edition**: spiral rings, side tabs and sticker headings on a dotted desk
+- **Auto**: Landscape on screens 1024px and wider, Portrait below that
 
 <table>
 <tr>
@@ -75,7 +125,7 @@ Both editions show the same data, so you can switch at any time without losing a
 
 ## On a phone
 
-Every page becomes a single column. A bottom bar holds the Main Menu, scrollable month tabs and **Pages**, a list of every page with icons.
+Every page becomes a single column. The bottom bar holds the Main Menu, month tabs you can swipe, and **Pages**, a list of every page with icons.
 
 <table>
 <tr>
@@ -95,180 +145,199 @@ Every page becomes a single column. A bottom bar holds the Main Menu, scrollable
 <table>
 <tr>
 <td width="25%"><img src="docs/screenshots/phone-month.webp" alt="Monthly Calendar"></td>
+<td width="25%"><img src="docs/screenshots/phone-day.webp" alt="Events on a day"></td>
 <td width="25%"><img src="docs/screenshots/phone-todo.webp" alt="To-Do List"></td>
 <td width="25%"><img src="docs/screenshots/phone-habits.webp" alt="Habit Tracker"></td>
-<td width="25%"><img src="docs/screenshots/phone-finances.webp" alt="Monthly Finances"></td>
 </tr>
 <tr>
 <td align="center">Monthly Calendar</td>
+<td align="center">Events on a day</td>
 <td align="center">To-Do List</td>
 <td align="center">Habit Tracker</td>
-<td align="center">Monthly Finances</td>
 </tr>
 </table>
 
 ## Planning pages
 
-### Year and Monthly Calendar
+### Year Calendar
 
-The Year Calendar shows all of 2027, with a dot on days that hold something. Click a date in either calendar to add events, with an optional time, and notes for that day. Each month also has its own Notes, To Do, Goals and Overview.
+- Click any date to open its events and notes
+- A dot marks days that hold something, and today is highlighted
+- Click a month name to open that month
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/year.webp" alt="Year Calendar"></td>
-<td width="50%"><img src="docs/screenshots/month.webp" alt="Monthly Calendar"></td>
-</tr>
-<tr>
-<td align="center">Year Calendar</td>
-<td align="center">Monthly Calendar</td>
-</tr>
-</table>
+<img src="docs/screenshots/year.webp" alt="Year Calendar">
 
-### To-Do List and Daily Routine
+### Monthly Calendar
 
-- **To-Do List!**: add, edit, complete and delete tasks, give them a priority, and filter by state or priority. The **+** button stays in reach while you scroll.
-- **Daily Routine!**: a 01:00-24:00 schedule with that day's calendar events, day selector, water tracker, mood, daily goal, affirmation, lists to do, buy, contact and sort, and thoughts.
+- Click a date to add events. Each event can have a time and be marked done
+- Events are sorted by time and shown on the calendar; on phones a dot shows instead
+- Write notes for the day, or go straight to its Daily Routine
+- Every month has its own Notes, To Do, Goals and Overview
+- Jump between months with the `JAN`-`DEC` tabs
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/todo.webp" alt="To-Do List!"></td>
-<td width="50%"><img src="docs/screenshots/daily.webp" alt="Daily Routine!"></td>
-</tr>
-<tr>
-<td align="center">To-Do List!</td>
-<td align="center">Daily Routine!</td>
-</tr>
-</table>
+<img src="docs/screenshots/month.webp" alt="Monthly Calendar">
 
-### Weekly Checklist and Shopping Stuff
+### To-Do List!
 
-- **Weekly Checklist**: as many weeks as you need, each with Notes, Sunday-Saturday checklists and Goals.
-- **Shopping Stuff!**: wishlists with prices, a `TOTAL` per list and an overall total.
+- Type on any empty line to add a task, or use the **+** button that stays in reach while you scroll
+- Set a Low, Medium or High priority, each with its own color
+- Show all, open or done tasks, and filter by priority
+- See how many are done, and undo a deletion
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/weekly.webp" alt="Weekly Checklist"></td>
-<td width="50%"><img src="docs/screenshots/shopping.webp" alt="Shopping Stuff!"></td>
-</tr>
-<tr>
-<td align="center">Weekly Checklist</td>
-<td align="center">Shopping Stuff!</td>
-</tr>
-</table>
+<img src="docs/screenshots/todo.webp" alt="To-Do List!">
 
-### Monthly Finances and Year Overview
+### Daily Routine!
 
-- **Monthly Finances**: income, priorities, fixed and additional expenses, savings and debt. Totals and `TOTAL BUDGET - TOTAL SPENT` are calculated as you type.
-- **Year Overview**: 12 color-coded month cards with goals, highlights and notes.
+- Hour-by-hour schedule from 01:00 to 24:00
+- Shows that day's events from the calendar
+- Move by arrows, date picker or the `S M T W T F S` day selector
+- Water tracker with six glasses, and four moods
+- Daily goal, affirmation and thoughts
+- Lists for To do, To buy, To contact and To sort
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/finances.webp" alt="Monthly Finances"></td>
-<td width="50%"><img src="docs/screenshots/overview.webp" alt="Year Overview"></td>
-</tr>
-<tr>
-<td align="center">Monthly Finances</td>
-<td align="center">Year Overview</td>
-</tr>
-</table>
+<img src="docs/screenshots/daily.webp" alt="Daily Routine!">
+
+### Weekly Checklist
+
+- Add as many weeks as you need and name each one
+- Eight checkable lines per day
+- Notes and Goals for every week
+
+<img src="docs/screenshots/weekly.webp" alt="Weekly Checklist">
+
+### Shopping Stuff!
+
+- Items with prices, as many lines and lists as you like
+- A `TOTAL` for each list and an overall total, updated as you type
+
+<img src="docs/screenshots/shopping.webp" alt="Shopping Stuff!">
+
+### Monthly Finances
+
+- Income sources, and things to buy or pay first
+- Fixed and additional expenses, each with Budget and Spent
+- Savings, and debt paid
+- Every total is calculated for you, including `TOTAL BUDGET - TOTAL SPENT`
+- The Landscape Edition shows two months on one page
+
+<img src="docs/screenshots/finances.webp" alt="Monthly Finances">
+
+### Year Overview
+
+- Goals, Highlights and Notes for each month
+- Click a month name to open its calendar
+
+<img src="docs/screenshots/overview.webp" alt="Year Overview">
 
 ## Tracking pages
 
-- **Habit Tracker**: the same habits by week or by month, with totals and notes.
-- **Daily Tracker**: one thing tracked over 31 days x 12 months, with totals and notes.
+### Habit Tracker!
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/habits.webp" alt="Habit Tracker"></td>
-<td width="50%"><img src="docs/screenshots/tracker.webp" alt="Daily Tracker"></td>
-</tr>
-<tr>
-<td align="center">Habit Tracker</td>
-<td align="center">Daily Tracker</td>
-</tr>
-</table>
+- Tick each day; both views show the same ticks
+- Totals per habit and per day
+- Separate notes for each week and month
 
-- **Challenge!**: an editable title and a grid of tiles to color in. Add or remove tiles five at a time.
-- **Explore Something New!**: new things to try, with when and done.
+<img src="docs/screenshots/habits.webp" alt="Habit Tracker!">
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/challenge.webp" alt="Challenge!"></td>
-<td width="50%"><img src="docs/screenshots/explore.webp" alt="Explore Something New!"></td>
-</tr>
-<tr>
-<td align="center">Challenge!</td>
-<td align="center">Explore Something New!</td>
-</tr>
-</table>
+### Daily Tracker
 
-- **Gratitude Log**: what you are grateful for today and looking forward to tomorrow, for every day of the year.
+- Name what you track, then tick it on a 31 days x 12 months grid
+- Totals by day and by month, with a note for each row
+
+<img src="docs/screenshots/tracker.webp" alt="Daily Tracker">
+
+### Challenge!
+
+- Name your challenge and write on each tile
+- Eight colors, and a count of finished tiles
+- Starts with 30 tiles; add or remove five at a time
+
+<img src="docs/screenshots/challenge.webp" alt="Challenge!">
+
+### Explore Something New!
+
+- Write what, and when or where
+- Show all, open or done ideas
+
+<img src="docs/screenshots/explore.webp" alt="Explore Something New!">
+
+### Gratitude Log
+
+- Things I'm grateful for today
+- Tomorrow, I look forward to
 
 <img src="docs/screenshots/gratitude.webp" alt="Gratitude Log">
 
-## Books, movies and music
+## Books, movies and music pages
 
-- **Book Tracker**: a bookshelf whose spines fill in as you read: pale for to read, half for reading, full when finished.
-- **Book Review**: the same books with cover, category, pages, star rating and review notes.
+### Book Tracker
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/books.webp" alt="Book Tracker"></td>
-<td width="50%"><img src="docs/screenshots/reviews.webp" alt="Book Review"></td>
-</tr>
-<tr>
-<td align="center">Book Tracker</td>
-<td align="center">Book Review</td>
-</tr>
-</table>
+- Tap a blank book on the shelf, or **Add book**
+- Title, author, category, pages, status, stars, cover and spine color
+- Spines are pale for to read, half for reading and full when finished
+- Counts finished books and pages read
 
-- **Movie Tracker**: poster, stars, date watched and notes.
-- **Favorite Cast**: photo cards with category labels you can edit.
+<img src="docs/screenshots/books.webp" alt="Book Tracker">
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/movies.webp" alt="Movie Tracker"></td>
-<td width="50%"><img src="docs/screenshots/cast.webp" alt="Favorite Cast"></td>
-</tr>
-<tr>
-<td align="center">Movie Tracker</td>
-<td align="center">Favorite Cast</td>
-</tr>
-</table>
+### Book Review
 
-- **Playlist!**: covers, titles, artists and links. YouTube and Spotify links play in the card; other links open in a new tab.
+- Shares its books with the Book Tracker, so nothing is typed twice
+- Cover, stars, category, pages and review notes
+
+<img src="docs/screenshots/reviews.webp" alt="Book Review">
+
+### Movie Tracker
+
+- Poster, title, five stars, date watched and notes
+
+<img src="docs/screenshots/movies.webp" alt="Movie Tracker">
+
+### Favorite Cast
+
+- Starts with nine categories, such as Top Dudes!, Queen Bees! and Villain Squad
+- Rename categories, or add and delete cards
+
+<img src="docs/screenshots/cast.webp" alt="Favorite Cast">
+
+### Playlist!
+
+- Cover, title, artist and link for each track
+- YouTube and Spotify links play in the card; other links open in a new tab
+- Previous, next, shuffle and repeat
 
 <img src="docs/screenshots/playlist.webp" alt="Playlist!">
 
 Pictures can be uploaded from your device, or read from a web address or the `assets/` folder.
 
-## Notes
+## Notes pages
 
-- **Notes!** and **Blank Page**: any number of pages, on lined, grid, dotted or blank paper. The **+** button next to the paper choices starts a new one.
-- **Cornell Notes**: Topic / Essential Question, Question & Ideas, Notes and Summary.
-- **All Notes**: everything written on those three pages, newest first, with search and a filter by kind.
+### Notes!
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/notes.webp" alt="Notes!"></td>
-<td width="50%"><img src="docs/screenshots/notelist.webp" alt="All Notes"></td>
-</tr>
-<tr>
-<td align="center">Notes!</td>
-<td align="center">All Notes</td>
-</tr>
-</table>
+- As many pages as you need
+- Lined, grid, dotted or blank paper for each page
+- **New note** sits next to the paper choices
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screenshots/cornell.webp" alt="Cornell Notes"></td>
-<td width="50%"><img src="docs/screenshots/blank.webp" alt="Blank Page"></td>
-</tr>
-<tr>
-<td align="center">Cornell Notes</td>
-<td align="center">Blank Page</td>
-</tr>
-</table>
+<img src="docs/screenshots/notes.webp" alt="Notes!">
+
+### Cornell Notes
+
+- Topic / Essential Question, Question & Ideas, Notes and Summary
+
+<img src="docs/screenshots/cornell.webp" alt="Cornell Notes">
+
+### Blank Page
+
+- The same four papers, without a title or frame
+
+<img src="docs/screenshots/blank.webp" alt="Blank Page">
+
+### All Notes
+
+- Collects Notes, Cornell Notes and Blank Page, newest first
+- Search the text, or filter by kind
+- Open or delete a note from the list, with Undo
+
+<img src="docs/screenshots/notelist.webp" alt="All Notes">
 
 ## Language and settings
 
@@ -287,27 +356,43 @@ Choose **Indonesia** or **English** under **Settings > Language**. Menus, button
 
 <table>
 <tr>
-<td width="25%"><img src="docs/screenshots/phone-settings.webp" alt="Settings and backup"></td>
-<td width="25%"><img src="docs/screenshots/phone-profile.webp" alt="My profile"></td>
-<td width="25%"><img src="docs/screenshots/phone-day.webp" alt="Events on a day"></td>
+<td width="25%"><img src="docs/screenshots/phone-settings.webp" alt="Settings"></td>
+<td width="25%"><img src="docs/screenshots/phone-profile.webp" alt="Profile"></td>
 <td width="25%"><img src="docs/screenshots/id-menu.webp" alt="Main Menu in Indonesian"></td>
+<td width="25%"><img src="docs/screenshots/phone-finances.webp" alt="Monthly Finances on a phone"></td>
 </tr>
 <tr>
-<td align="center">Settings and backup</td>
-<td align="center">My profile</td>
-<td align="center">Events on a day</td>
+<td align="center">Settings</td>
+<td align="center">Profile</td>
 <td align="center">Main Menu in Indonesian</td>
+<td align="center">Monthly Finances on a phone</td>
 </tr>
 </table>
 
-- **Text size** from 90% to 115%.
-- **Number formats**: plain `1,234.50`, dollar `$1,234.50`, or rupiah `Rp 1.234,50`. Changing the format does not convert amounts.
-- **Backup**: export everything to a JSON file and restore it on any device.
-- **Reset** one page or the whole planner, with confirmation and Undo.
-- **Profile**: shown in the toolbar and on the cover. It is stored in the browser like everything else; there is no online account or sign-in.
-- **Autosave**: the save state is shown in the toolbar (on phones, only when a save fails).
-- **Offline**: works without a connection after the first visit, when served over HTTPS or `localhost`.
-- **Printing**: pages print cleanly from the browser's own print command.
+| Setting | Options |
+| --- | --- |
+| Language | Indonesia or English |
+| Edition | Auto, Portrait or Landscape |
+| Text size | 90% to 115% |
+| Numbers and currency | Plain `1,234.50`, dollar `$1,234.50` or rupiah `Rp 1.234,50`. Only the format changes; amounts are not converted |
+| Backup | Export everything to a JSON file, or restore one |
+| Start over | Reset the open page or the whole planner. Your settings and profile are kept |
+
+## Questions
+
+**Do I need an account?** No. Your profile is only a name and photo kept in your browser.
+
+**Can other people see what I write?** No. It is not uploaded anywhere, though anyone using the same browser can open it.
+
+**Why is my planner empty on another device?** Each browser keeps its own copy. Export a backup on the first device and restore it on the second. Restoring replaces what is there.
+
+**What can make me lose my planner?** Clearing the browser's site data, or writing in a private window. Export a backup now and then.
+
+**Why do I still see the old version after an update?** Reload the page once or twice. Your planner stays as it is.
+
+**How do I print or save a PDF?** Open the page and use your browser's print command (`Ctrl+P` or `Cmd+P`).
+
+**Can I use another year?** Not yet. The calendars are made for 2027.
 
 ## Run it locally
 
@@ -386,8 +471,9 @@ assets/
   art/                   artwork slots (see assets/README.md)
   user/                  optional place for your own images
   fonts/, icons/
+README.md, README.id.md   this guide, in English and Indonesian
 docs/
-  screenshots/           pictures used in this README
+  screenshots/           pictures used in the guides
 ```
 
 To swap artwork, replace a file in `assets/art/` with one of the same name. If a file is missing, an SVG or CSS version takes its place. See [assets/README.md](assets/README.md).
